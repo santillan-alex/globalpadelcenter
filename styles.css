@@ -1,6 +1,14 @@
 @import url("https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500&f[]=clash-display@300,400,500&f[]=cabinet-grotesk@300,400,500&display=swap");
 
 @font-face {
+  font-family: "GPC Display";
+  src: url("./assets/fonts/gpc-display-regular.otf") format("opentype");
+  font-weight: 300 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Bounded Trial";
   src: url("./assets/fonts/Bounded-Regular.otf") format("opentype");
   font-weight: 300 500;
@@ -342,7 +350,7 @@ html .sponsors h2,
 html .gallery-head h2,
 html .location h2,
 html .contact h2 {
-  font-family: "Bounded Trial", "Clash Display", "Satoshi", system-ui, sans-serif;
+  font-family: "GPC Display", "Bounded Trial", "Clash Display", "Satoshi", system-ui, sans-serif;
   letter-spacing: -0.034em;
   text-wrap: balance;
 }
@@ -1005,7 +1013,7 @@ html .story-intro {
 .story-card strong {
   align-self: end;
   min-width: 0;
-  font-family: "Bounded Trial", "Clash Display", "Satoshi", system-ui, sans-serif;
+  font-family: "GPC Display", "Bounded Trial", "Clash Display", "Satoshi", system-ui, sans-serif;
   color: var(--ink);
   font-size: clamp(1.1rem, 1.46vw, 1.46rem);
   font-weight: 300;
@@ -1259,7 +1267,7 @@ html .story-intro {
 .stories-copy h3 {
   max-width: min(100%, 14.8ch);
   color: var(--ink);
-  font-family: "Bounded Trial", "Clash Display", "Satoshi", system-ui, sans-serif;
+  font-family: "GPC Display", "Bounded Trial", "Clash Display", "Satoshi", system-ui, sans-serif;
   font-size: clamp(2.25rem, 3.8vw, 4.35rem);
   font-weight: 300;
   line-height: 0.95;
@@ -2259,7 +2267,7 @@ body.stories-open {
 }
 
 .font-bounded .legal-hero h1 {
-  font-family: "Bounded Trial", "Clash Display", system-ui, sans-serif;
+  font-family: "GPC Display", "Bounded Trial", "Clash Display", system-ui, sans-serif;
   font-size: clamp(2.4rem, 6vw, 4.8rem);
   letter-spacing: -0.03em;
 }
@@ -3275,12 +3283,12 @@ body.stories-open {
 
 /* Commercial extensions: scoped to keep the approved home and stories intact. */
 .commercial-inline { display: inline-block; color: var(--green); margin-top: 1rem; font-size: .88rem; }
-.commercial-page h1 { font-family: "Bounded Trial", "Clash Display", sans-serif; font-size: clamp(2.6rem, 6.5vw, 6.4rem); line-height: 1.06; font-weight: 400; letter-spacing: -.05em; }
+.commercial-page h1 { font-family: "GPC Display", "Bounded Trial", "Clash Display", sans-serif; font-size: clamp(2.6rem, 6.5vw, 6.4rem); line-height: 1.06; font-weight: 400; letter-spacing: -.05em; }
 .commercial-page h1 span { color: var(--green); }
 .service-hero { position: relative; min-height: 760px; min-height: 90svh; display: grid; align-items: center; background: #10140d; isolation: isolate; overflow: hidden; }
 .service-hero-image,.service-hero-shade,.service-editorial { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .service-hero-shade { z-index: -1; background: linear-gradient(90deg,rgba(6,7,6,.93),rgba(6,7,6,.4)),linear-gradient(0deg,#060706,transparent 35%); }
-.service-editorial { display: grid; align-content: center; justify-content: end; padding: 5vw; font-family: "Bounded Trial",sans-serif; font-size: clamp(4rem,12vw,14rem); line-height: 1.1; color: rgba(158,196,60,.12); }
+.service-editorial { display: grid; align-content: center; justify-content: end; padding: 5vw; font-family: "GPC Display", "Bounded Trial",sans-serif; font-size: clamp(4rem,12vw,14rem); line-height: 1.1; color: rgba(158,196,60,.12); }
 .service-editorial span { font-size: .5em; }
 .service-hero-content { padding-top: 10rem; padding-bottom: 5rem; }
 .service-hero-content > p:not(.gpc-kicker) { max-width: 560px; color: var(--muted); margin: 1.8rem 0; font-size: 1.08rem; }

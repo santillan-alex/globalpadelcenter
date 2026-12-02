@@ -1,0 +1,4 @@
+gpc-display-regular.otf es una copia modificada de Bounded Regular (SIL OFL 1.1, ver Bounded-OFL.txt).
+Cambio: las letras "a" con acento (á, à, â, ã, ä, å y similares) usaban un ancho de avance de 787
+en vez de 692, lo que dejaba un hueco después de la letra ("Pá del", "cuá ntos"). Se igualó al de la "a".
+Por la cláusula de Nombre Reservado de la OFL, la copia modificada se llama "GPC Display".
