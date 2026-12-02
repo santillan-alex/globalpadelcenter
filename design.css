@@ -17,12 +17,12 @@
   --dx-rule: rgba(244, 240, 231, 0.14);
   --dx-ink-dark: #081008;
   --dx-display: "GPC Display", "Bounded Trial", "Clash Display", "Satoshi", system-ui, sans-serif;
-  --dx-head: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
-  --dx-body: "Barlow", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --dx-head: "Clash Display", "Satoshi", system-ui, sans-serif;
+  --dx-body: "Satoshi", system-ui, sans-serif;
   --dx-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Lectura primero: Barlow 18px, peso 400/500, contraste alto. */
+/* Tipografía aprobada por Global: Satoshi para leer, Clash Display en subtítulos, Bounded (GPC Display) en titulares. */
 .dx { font-family: var(--dx-body); font-size: 1.125rem; font-weight: 400; line-height: 1.6; color: var(--dx-chalk); }
 .dx :is(p, li, label, summary, input, select, textarea, button, a, small, span) { font-family: inherit; }
 .dx :is(p, li) { font-weight: 400; }
@@ -732,4 +732,18 @@ html:has(body.dx) { color-scheme: dark; }
 @media (max-width: 680px) {
   .dx.variant-b .variant-plans .dx-bento .dx-b-bar { min-height: 25rem; }
   .dx-b-bar .dx-b-img { object-position: 88% 100%; }
+}
+
+/* ---------- v2c: tipografía aprobada (Clash Display solo trae hasta 500) ---------- */
+.dx .fact strong, .dx .steps strong { font-weight: 500; letter-spacing: -0.02em; }
+.dx .commercial-page :is(.service-block, .service-overview, .service-faq, .service-contact) h2 { max-width: 20ch; font-size: clamp(2.2rem, 4.6vw, 4.2rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.035em; }
+.dx.variant-b :is(.variant-plans h2, .home-feature h2, .variant-hero-panel h2, .inquiry-panel h3) { font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; }
+.dx.variant-b .variant-plans h2 { font-size: clamp(2.2rem, 4.6vw, 4.2rem); }
+.dx.variant-b .home-feature h2 { font-size: clamp(2.1rem, 3.8vw, 3.6rem); }
+.dx .commercial-page .service-cards > article > h3 { font-weight: 500; letter-spacing: -0.02em; }
+.dx .service-faq summary { font-weight: 500; letter-spacing: -0.01em; }
+.dx :is(h2, h3) { font-synthesis: none; }
+@media (max-width: 680px) {
+  .dx .commercial-page :is(.service-block, .service-overview, .service-faq, .service-contact) h2,
+  .dx.variant-b .variant-plans h2 { font-size: clamp(1.95rem, 8.4vw, 2.5rem); }
 }
