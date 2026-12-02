@@ -33,7 +33,7 @@
     /* 1. Entrada del hero: la foto se asienta y los datos suben en orden. */
     const heroImg = document.querySelector('.service-hero-image');
     const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    if (heroImg) intro.fromTo(heroImg, { scale: 1.12 }, { scale: 1.02, duration: 1.8, ease: 'expo.out' }, 0);
+    if (heroImg) intro.fromTo(heroImg, { scale: 1.12 }, { scale: 1, duration: 1.8, ease: 'expo.out' }, 0);
     const heroFacts = gsap.utils.toArray('.fact-grid.is-hero .fact');
     if (heroFacts.length) intro.from(heroFacts, { y: 28, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.45);
 
@@ -53,6 +53,11 @@
     const loops = tracks.map(({ el, to, dur }) => {
       el.style.animation = 'none';
       return gsap.to(el, { xPercent: to, ease: 'none', duration: dur, repeat: -1 });
+    });
+    tracks.forEach(({ el }, i) => {
+      const box = el.parentElement;
+      box.addEventListener('pointerenter', () => loops[i].pause());
+      box.addEventListener('pointerleave', () => loops[i].resume());
     });
     const skews = gsap.utils.toArray('.dx-ticker-group');
     const setSkew = skews.length ? gsap.quickTo(skews, 'skewX', { duration: 0.5, ease: 'power3' }) : null;

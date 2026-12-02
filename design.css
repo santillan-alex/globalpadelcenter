@@ -674,3 +674,26 @@
 @media (max-width: 680px) {
   .dx .cta-band { background: var(--dx-lime); }
 }
+
+/* Capas: algunas secciones salen del negro con un paño "vidrio" a todo el ancho
+   y las líneas de la cancha de fondo, para que el recorrido no sea plano. */
+.dx .service-block { padding-block: clamp(3.75rem, 8vw, 6.75rem); }
+.dx :is(#menu, #parrilla, #ejecutivo, #despues).service-block {
+  background-color: var(--dx-glass);
+  box-shadow: 0 0 0 100vmax var(--dx-glass);
+  clip-path: inset(0 -100vmax);
+}
+.dx :is(#menu, #parrilla, #ejecutivo, #despues).service-block::before { display: none; }
+.dx :is(#menu, #parrilla, #ejecutivo, #despues).service-block {
+  background-image: linear-gradient(90deg, transparent calc(50% - 1px), rgba(158, 196, 60, 0.08) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+}
+.dx :is(#menu, #parrilla, #ejecutivo, #despues).service-block { isolation: isolate; }
+.dx #menu.service-block .service-cards.is-two > article { background: var(--dx-night); }
+.dx #ejecutivo .split-block img { box-shadow: 14px 14px 0 -1px var(--dx-glass), 14px 14px 0 0 rgba(158, 196, 60, 0.55); }
+
+/* Checklist de interfaz: tema oscuro nativo, toque, selects y números estables. */
+html:has(body.dx) { color-scheme: dark; }
+.dx :is(a, button, summary, select, input, label) { touch-action: manipulation; -webkit-tap-highlight-color: rgba(158, 196, 60, 0.25); }
+.dx .lead-form select, .dx .lead-form select option { background-color: var(--dx-night); color: var(--dx-chalk); }
+.dx .dx-cap, .dx .story-stats strong { font-variant-numeric: tabular-nums; }
+.dx .dx-cap { min-width: 3ch; }
