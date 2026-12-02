@@ -9,14 +9,44 @@
     attribution = Object.fromEntries(allowed.filter(key => params.has(key)).map(key => [key, params.get(key).slice(0, 250)]));
     try { sessionStorage.setItem('gpc-attribution', JSON.stringify(attribution)); } catch (_) {}
   }
+  // Prefilled WhatsApp messages. data-wa-service picks the phone; data-wa-message picks the text.
+  const messages = {
+    general: 'Hola Global, quiero recibir información.',
+    padel: 'Hola Global, quiero consultar turnos disponibles para jugar al pádel.',
+    padel_clases: 'Hola Global, quiero info sobre clases de pádel para mi nivel.',
+    padel_torneos: 'Hola Global, quiero saber cuándo es el próximo torneo y en qué categoría me puedo anotar.',
+    eventos: 'Hola Global, quiero cotizar un evento. Somos aprox. __ personas y la fecha sería __.',
+    eventos_corporativo: 'Hola Global, quiero cotizar un evento para mi empresa. Seríamos aprox. __ personas.',
+    eventos_cumple: 'Hola Global, quiero festejar mi cumple en Global. Seríamos aprox. __ personas.',
+    bar: 'Hola Global, quiero reservar una mesa en el bar.',
+    bar_menu: 'Hola Global, ¿me pasan la carta del bar?',
+    bar_tercer_tiempo: 'Hola Global, quiero reservar un tercer tiempo con asado. Opción: __. Somos __ y sería el día __.',
+    viandas: 'Hola Global, quiero pedir viandas. ¿Me pasan el menú de esta semana?',
+    viandas_convenio: 'Hola Global, quiero un convenio de viandas para mi empresa.'
+  };
+  const pageService = document.body?.dataset.service || 'general';
   document.querySelectorAll('[data-wa-service]').forEach(link => {
     const service = link.dataset.waService;
     const phone = config.phones?.[service] || config.phones?.general;
-    const messages = { eventos: 'Quiero organizar un evento en Global. ¿Podemos ver las opciones?', viandas: 'Quiero consultar el menú de viandas y cómo pedir.', bar: 'Quiero consultar el menú, los horarios y las reservas del bar.', padel: 'Quiero consultar por canchas, clases o torneos en Global.', general: 'Quiero recibir información de Global Padel Center.' };
-    if (phone) link.href = `https://wa.me/${phone}?text=${encodeURIComponent(messages[service] || messages.general)}`;
+    const key = link.dataset.waMessage || service;
+    if (phone) link.href = `https://wa.me/${phone}?text=${encodeURIComponent(messages[key] || messages[service] || messages.general)}`;
     link.target = '_blank'; link.rel = 'noopener noreferrer';
-    link.addEventListener('click', () => window.GPCTrack?.('click_whatsapp', { service, placement: 'commercial', page_path: location.pathname }));
+    link.addEventListener('click', () => window.GPCTrack?.('click_whatsapp', { service, placement: link.dataset.section || 'commercial', whatsapp_action: key, page_path: location.pathname }));
   });
+  // Other commercial CTAs (FUDO, anchors to forms, links to service pages).
+  document.querySelectorAll('[data-track]').forEach(link => {
+    link.addEventListener('click', () => window.GPCTrack?.(link.dataset.track, { service: link.dataset.service || pageService, placement: link.dataset.section || '', page_path: location.pathname }));
+  });
+  // Mobile sticky CTA: hide it while a form or the footer is on screen so it never covers fields.
+  const sticky = document.querySelector('[data-mobile-cta]');
+  if (sticky && 'IntersectionObserver' in window) {
+    const visible = new Set();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target));
+      sticky.classList.toggle('is-hidden', visible.size > 0);
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.lead-form, .site-footer, [data-hide-sticky]').forEach(el => observer.observe(el));
+  }
   document.querySelectorAll('[data-newsletter-form]').forEach(form => {
     const status = form.querySelector('.newsletter-status');
     const button = form.querySelector('[type=submit]');
@@ -74,7 +104,7 @@
         const result = await response.json();
         if (!response.ok || result.ok !== true || !result.receiptId) throw new Error('not_received');
         status.textContent = '¡Gracias por escribirnos! Recibimos tu consulta y te vamos a contactar por WhatsApp.';
-        window.GPCTrack?.('generate_lead', { service: data.service, form_type: date ? 'event' : 'general', placement: form.dataset.formPlacement || '', page_path: location.pathname });
+        window.GPCTrack?.('generate_lead', { service: data.service, form_type: form.dataset.formType || (date ? 'event' : 'general'), placement: form.dataset.formPlacement || '', page_path: location.pathname });
         form.reset();
       } catch (_) { status.textContent = 'No pudimos confirmar la recepción. Podés consultar por WhatsApp o volver a intentarlo.'; }
       finally { clearTimeout(timeout); sending = false; button.disabled = false; }

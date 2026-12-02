@@ -6,7 +6,7 @@ window.GPC_CONFIG = Object.freeze({
   newsletterEndpoint: '', // Connect a subscription provider that records consent and supports unsubscribe.
   trackingEnabled: false,
   ga4Id: 'G-1B64R6Q5KH',
-  gtmId: '', // When GTM is set, configure GA4/Meta there to avoid duplicate tags.
+  gtmId: 'GTM-NZRB3RN2', // Production container. GA4/Meta are configured inside GTM to avoid duplicate tags.
   metaPixelId: '',
   phones: { general: '543417560704', padel: '543417560704', eventos: '5493417828537', bar: '5493417828537', viandas: '5493417828537' }
 });

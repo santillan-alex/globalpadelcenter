@@ -25,7 +25,7 @@ module.exports = async function handler(req, res) {
   let destination;
   try { destination = new URL(process.env.GPC_LEAD_WEBHOOK_URL); if (destination.protocol !== 'https:') throw new Error(); } catch (_) { return res.status(503).json({ ok: false }); }
   const receiptId = randomUUID();
-  const fields = ['name','phone','email','service','eventType','guests','date','time','space','food','padel','message','page'];
+  const fields = ['name','phone','email','service','eventType','guests','date','time','space','food','padel','company','employees','formType','message','page'];
   const lead = Object.fromEntries(fields.map(key => [key, text(key,key === 'message' ? 2000 : 200)]));
   lead.attribution = {};
   for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','gbraid','wbraid','fbclid']) if (typeof data.attribution?.[key] === 'string') lead.attribution[key] = data.attribution[key].slice(0,250);
