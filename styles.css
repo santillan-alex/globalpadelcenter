@@ -3598,3 +3598,5 @@ html .scene-hero h1 { max-width: 100%; line-height: .92; }
   .fact-grid { grid-template-columns: minmax(0, 1fr); }
 }
 .service-contact-grid > div > .gpc-button { margin-top: 1.5rem; }
+.veggie-row { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.service-hero .gpc-button-primary, .cta-band .gpc-button-primary { background: var(--green); border-color: var(--green); color: #081008; }
