@@ -94,24 +94,6 @@
 .dx .gpc-progress { height: 3px; background: var(--dx-lime); }
 .dx .gpc-nav { border-color: rgba(244, 240, 231, 0.1); background: rgba(6, 7, 6, 0.72); }
 
-/* ---------- Líneas de cancha (SVG del hero) ---------- */
-.dx-court {
-  position: absolute;
-  z-index: -1;
-  right: -8%;
-  top: 8%;
-  width: min(68vw, 980px);
-  height: auto;
-  fill: none;
-  stroke: var(--dx-lime);
-  stroke-width: 0.45;
-  opacity: 0.5;
-  transform: perspective(1000px) rotateX(60deg) rotateZ(-16deg);
-  transform-origin: 60% 40%;
-  pointer-events: none;
-}
-.dx-court .dx-court-net { stroke: var(--dx-chalk); stroke-width: 0.8; opacity: 0.8; }
-.dx-court > * { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
 
 /* ---------- Hero de las páginas de servicio ---------- */
 .dx .service-hero { min-height: 640px; min-height: 94svh; align-items: end; }
@@ -490,7 +472,6 @@
    HOME
    ===================================================================== */
 .dx.variant-b .variant-hero-photo { overflow: hidden; isolation: isolate; }
-.dx.variant-b .variant-hero-photo .dx-court { z-index: 1; right: -12%; top: 18%; width: 120%; opacity: 0.45; }
 .dx.variant-b .scene-hero .variant-hero-copy h1 { letter-spacing: -0.05em; }
 
 /* Servicios como grilla de cancha con fotos reales */
@@ -561,9 +542,6 @@
    Todo apagado con prefers-reduced-motion.
    ===================================================================== */
 @media (prefers-reduced-motion: no-preference) {
-  .dx-court > * { animation: dx-draw 2.2s var(--dx-out) 0.25s both; }
-  .dx-court > :nth-child(2) { animation-delay: 0.7s; }
-  .dx-court > :nth-child(3) { animation-delay: 1s; }
   .dx .service-hero-image { animation: dx-settle 1.8s var(--dx-out) both; }
   .dx :is(.commercial-page h1, .scene-hero h1) { animation: dx-wipe 1s var(--dx-out) 0.1s backwards; }
   .dx-ticker-track { animation: dx-marquee 42s linear infinite; }
@@ -572,7 +550,6 @@
   html.dx-gsap .dx-ticker-track,
   html.dx-gsap .dx .service-hero-image { animation: none; }
 }
-@keyframes dx-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes dx-settle { from { transform: scale(1.08); } to { transform: scale(1); } }
 @keyframes dx-wipe { from { clip-path: inset(-0.5em -0.2em 100% -0.2em); transform: translateY(0.25em); } to { clip-path: inset(-0.5em -0.2em -0.35em -0.2em); transform: none; } }
 @keyframes dx-marquee { to { transform: translateX(-50%); } }
@@ -616,7 +593,6 @@
   .dx .service-hero { min-height: 560px; min-height: 88svh; }
   .dx .service-hero-content { padding-top: 7.5rem; padding-bottom: 4rem; }
   .dx .commercial-page h1 { font-size: clamp(2.15rem, 10.4vw, 3rem); }
-  .dx-court { width: 150vw; right: -55%; top: 14%; opacity: 0.38; }
   .dx .fact-grid.is-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -1.5rem; }
   .dx .fact-grid.is-hero .fact:nth-child(3) { border-left: 0; }
   .dx .fact-grid.is-hero .fact:nth-child(n + 3) { border-top: 2px solid var(--dx-lime); }
@@ -634,7 +610,6 @@
   .dx.variant-b .variant-plans .dx-bento .dx-b-eventos { min-height: 26rem; }
   .dx.variant-b .variant-plans .dx-bento .dx-b-bar { min-height: 20rem; }
   .dx.variant-b .variant-plans .dx-bento .dx-b-padel { min-height: 19rem; }
-  .dx.variant-b .variant-hero-photo .dx-court { display: none; }
 }
 
 @media (max-width: 380px) {
@@ -707,16 +682,12 @@ html:has(body.dx) { color-scheme: dark; }
 .dx-motion .dx .commercial-page .service-cards.dx-tt-cuts > article.is-active { box-shadow: inset 3px 0 0 var(--dx-lime); padding-left: 1.2rem; }
 
 /* Las líneas de cancha nunca pasan detrás del texto: se ven solo del lado de la foto */
-.dx .service-hero .dx-court {
   -webkit-mask-image: linear-gradient(90deg, transparent 0 52%, #000 78%);
   mask-image: linear-gradient(90deg, transparent 0 52%, #000 78%);
 }
-.dx.variant-b .variant-hero-photo .dx-court {
   -webkit-mask-image: linear-gradient(90deg, transparent 0 30%, #000 60%);
   mask-image: linear-gradient(90deg, transparent 0 30%, #000 60%);
 }
-@media (max-width: 1100px) { .dx.variant-b .variant-hero-photo .dx-court { display: none; } }
-@media (max-width: 680px) { .dx .service-hero .dx-court { display: none; } }
 
 /* Hero del bar: el cartel blanco de fondo no queda detrás del texto */
 .dx[data-service="bar"] .service-hero-image { object-position: 70% 60%; }
@@ -761,4 +732,39 @@ html:has(body.dx) { color-scheme: dark; }
 @media (max-width: 680px) {
   .dx.variant-b .variant-plans .dx-bento .dx-b-bar { min-height: 25rem; }
   .dx-b-bar .dx-b-img { object-position: 88% 100%; }
+}
+
+/* ---------- Pelotas de pádel (las crea motion.js; sin JS o con menos movimiento no aparecen) ---------- */
+.dx-balls { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.dx-ball-wrap { position: absolute; bottom: 0; left: 0; width: var(--s, 56px); height: var(--s, 56px); }
+.dx-ball {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #f6ffb0 0%, #dcf04a 32%, #b9d531 62%, #7f9a17 100%);
+  box-shadow: inset -0.18em -0.22em 0.5em rgba(40, 52, 0, 0.45), 0 0 1.6em rgba(207, 236, 86, 0.28);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.dx-ball svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(255, 252, 232, 0.92); stroke-width: 5; stroke-linecap: round; }
+.dx-ball-shadow {
+  position: absolute; left: 50%; bottom: -6%; width: 90%; height: 16%; margin-left: -45%;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent);
+  transform-origin: 50% 50%;
+}
+.dx-ball-wrap.is-hittable { pointer-events: auto; cursor: pointer; }
+
+/* Hero de servicio: las pelotas viven en el lado de la foto, sobre la sombra y debajo del texto. */
+.dx .service-hero .dx-balls { z-index: 1; left: 52%; }
+.dx .service-hero-content { position: relative; z-index: 2; }
+.dx.variant-b .variant-hero-photo .dx-balls { z-index: 2; }
+
+/* Cinta de texto: una pelota que rebota sobre las palabras. */
+.dx-ticker { position: relative; }
+.dx-ticker .dx-balls { inset: 0 0 auto 0; height: calc(clamp(2.2rem, 6vw, 4.5rem) + 0.35em); font-size: clamp(2.1rem, 6.4vw, 6rem); overflow: visible; }
+
+/* En la portada de la home el piso de las pelotas es el borde inferior de la pantalla, no el de la foto. */
+.dx.variant-b .variant-hero-photo .dx-balls { bottom: auto; height: min(100%, calc(100svh - 140px)); }
+
+@media (max-width: 860px) {
+  /* En el celular el texto ocupa la foto: las pelotas pican arriba a la derecha, antes del título. */
+  .dx .service-hero .dx-balls { top: 82px; bottom: auto; left: 48%; height: 6.6rem; }
 }
