@@ -11,7 +11,7 @@
   }
   // Prefilled WhatsApp messages. data-wa-service picks the phone; data-wa-message picks the text.
   const messages = {
-    general: 'Hola Global, quiero recibir información.',
+    general: 'Hola Global, tengo una consulta.',
     padel: 'Hola Global, quiero consultar turnos disponibles para jugar al pádel.',
     padel_clases: 'Hola Global, quiero info sobre clases de pádel para mi nivel.',
     padel_torneos: 'Hola Global, quiero saber cuándo es el próximo torneo y en qué categoría me puedo anotar.',

@@ -3603,7 +3603,7 @@ html .scene-hero h1 { max-width: 100%; line-height: .92; }
 
 /* Touch targets for text-link CTAs (44px), without breaking links inside sentences. */
 .commercial-inline { display: inline-flex; align-items: center; min-height: 44px; }
-:is(p, li, small) .commercial-inline { display: inline; min-height: 0; margin: 0; padding-block: .8rem; }
+:is(p, li, small) .commercial-inline { display: inline; min-height: 0; margin: 0; padding-block: .95rem; }
 @media (max-width: 680px) {
   .mobile-cta .gpc-button { white-space: normal; line-height: 1.15; }
 }
