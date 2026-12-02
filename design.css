@@ -697,3 +697,4 @@ html:has(body.dx) { color-scheme: dark; }
 .dx .lead-form select, .dx .lead-form select option { background-color: var(--dx-night); color: var(--dx-chalk); }
 .dx .dx-cap, .dx .story-stats strong { font-variant-numeric: tabular-nums; }
 .dx .dx-cap { min-width: 3ch; }
+.dx .cta-band .cta-band-inner p:not(.gpc-kicker) { color: rgba(8, 16, 8, 0.86); font-weight: 500; }
