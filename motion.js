@@ -261,7 +261,17 @@
           scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'left 55%', scrub: true }
         });
       });
-      cleanups.push(() => gallery.classList.remove('fx-hscroll'));
+      /* Con teclado: si una historia recibe foco, el scroll la trae a la vista. */
+      const onFocus = e => {
+        const card = e.target.closest('.story-card');
+        const st = tween.scrollTrigger;
+        if (!card || !st) return;
+        const p = gsap.utils.clamp(0, 1, (card.offsetLeft - window.innerWidth * 0.3) / Math.max(1, dist()));
+        const y = st.start + p * (st.end - st.start);
+        if (window.__gpcLenis) window.__gpcLenis.scrollTo(y, { immediate: true }); else window.scrollTo(0, y);
+      };
+      strip.addEventListener('focusin', onFocus);
+      cleanups.push(() => { strip.removeEventListener('focusin', onFocus); gallery.classList.remove('fx-hscroll'); });
     }
 
     /* Botones con imán. */
