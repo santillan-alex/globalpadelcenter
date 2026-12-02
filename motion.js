@@ -250,6 +250,9 @@
     const strip = gallery && gallery.querySelector('.global-stories');
     if (strip) {
       gallery.classList.add('fx-hscroll');
+      /* El visor de historias sale de la sección fijada para quedar por encima de todo. */
+      const viewer = gallery.querySelector('[data-stories-viewer]');
+      if (viewer) document.body.appendChild(viewer);
       const dist = () => Math.max(0, strip.scrollWidth - window.innerWidth + 48);
       const tween = gsap.to(strip, {
         x: () => -dist(), ease: 'none',
@@ -269,6 +272,7 @@
         const p = gsap.utils.clamp(0, 1, (card.offsetLeft - window.innerWidth * 0.3) / Math.max(1, dist()));
         const y = st.start + p * (st.end - st.start);
         if (window.__gpcLenis) window.__gpcLenis.scrollTo(y, { immediate: true }); else window.scrollTo(0, y);
+        requestAnimationFrame(() => { gallery.scrollLeft = 0; strip.parentElement.scrollLeft = 0; });
       };
       strip.addEventListener('focusin', onFocus);
       cleanups.push(() => { strip.removeEventListener('focusin', onFocus); gallery.classList.remove('fx-hscroll'); });
