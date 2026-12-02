@@ -280,10 +280,11 @@ html.fx-smooth { scroll-behavior: auto !important; }
 body[data-service="bar"].dx .service-hero-image { object-position: 88% 50%; }
 body[data-service="bar"].dx .service-hero-shade {
   background:
-    linear-gradient(90deg, rgba(6, 7, 6, 0.96) 0%, rgba(6, 7, 6, 0.9) 42%, rgba(6, 7, 6, 0.35) 72%, rgba(6, 7, 6, 0.15)),
+    linear-gradient(90deg, rgba(6, 7, 6, 0.96) 0%, rgba(6, 7, 6, 0.88) 50%, rgba(6, 7, 6, 0.4) 76%, rgba(6, 7, 6, 0.15)),
     linear-gradient(0deg, #060706, transparent 35%);
 }
 @media (max-width: 680px) {
+  .dx .service-hero-shade { background: linear-gradient(0deg, #060706 22%, rgba(6, 7, 6, 0.8) 58%, rgba(6, 7, 6, 0.55)); }
   body[data-service="bar"].dx .service-hero-image { object-position: 100% 50%; }
   body[data-service="bar"].dx .service-hero-shade { background: linear-gradient(0deg, #060706 30%, rgba(6, 7, 6, 0.82) 62%, rgba(6, 7, 6, 0.6)); }
 }
