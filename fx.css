@@ -122,7 +122,7 @@ html.fx .dx :is(.commercial-page h1, .scene-hero h1) { animation: none; }
   transition: transform 0.35s var(--dx-out), background-color 0.35s ease, border-color 0.35s ease;
 }
 .fx-cursor.is-link::before { transform: scale(1.6); background-color: rgba(158, 196, 60, 0.12); }
-.fx-cursor.is-label::before { transform: translate(30px, 30px) scale(2.2); background-color: var(--dx-lime); border-color: var(--dx-lime); box-shadow: 0 0 40px rgba(158, 196, 60, 0.55); }
+.fx-cursor.is-label::before { transform: translate(56px, 56px) scale(1.7); background-color: var(--dx-lime); border-color: var(--dx-lime); box-shadow: 0 0 40px rgba(158, 196, 60, 0.55); }
 .fx-cursor-label {
   position: absolute;
   left: 0;
@@ -134,7 +134,7 @@ html.fx .dx :is(.commercial-page h1, .scene-hero h1) { animation: none; }
   opacity: 0;
   transition: opacity 0.2s ease, transform 0.35s var(--dx-out);
 }
-.fx-cursor.is-label .fx-cursor-label { opacity: 1; transform: translate(calc(-50% + 30px), calc(-50% + 30px)) scale(1); }
+.fx-cursor.is-label .fx-cursor-label { opacity: 1; transform: translate(calc(-50% + 56px), calc(-50% + 56px)) scale(1); }
 
 /* ---------- Grano de película ---------- */
 .fx-grain {
@@ -167,8 +167,12 @@ html.fx .dx :is(.commercial-page h1, .scene-hero h1) { animation: none; }
 
 /* ---------- "Así se vive Global" de costado (escritorio) ---------- */
 @media (min-width: 1024px) {
-  .fx-hscroll {
-    min-height: 100vh;
+  /* La sección queda alta y su escenario se pega arriba (sticky): sin pin, sin saltos. */
+  .fx-hscroll { padding-block: 0; overflow: clip; overflow-x: clip; }
+  .fx-hstage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -293,4 +297,23 @@ body[data-service="bar"].dx .service-hero-shade {
 @keyframes dx-wipe {
   from { clip-path: inset(0 0 100% 0); transform: translateY(0.25em); }
   to { clip-path: inset(-0.5em -0.2em -0.3em -0.2em); transform: none; }
+}
+
+
+/* Texto que se decodifica: el texto final reserva el lugar, el revuelto va encima. */
+.fx-scr { position: relative; }
+.fx-scr .fx-scr-keep { visibility: hidden; }
+.fx-scr .fx-scr-run { position: absolute; inset: 0; overflow: hidden; }
+
+/* Bar (escritorio): el título se queda sobre el paño oscuro, lejos de las caras. */
+@media (min-width: 861px) {
+  body[data-service="bar"].dx .service-hero h1 { max-width: min(46vw, 40rem); font-size: clamp(2.6rem, 4.4vw, 4.6rem); }
+  body[data-service="bar"].dx .service-hero-content > p:not(.gpc-kicker) { max-width: min(44vw, 35rem); }
+}
+
+/* Footer en el celular: links y casilla con área de toque de 44px. */
+@media (max-width: 860px) {
+  .dx .site-footer .footer-contact-row a { min-height: 44px; display: inline-flex; align-items: center; gap: 0.5rem; }
+  .dx .site-footer .newsletter-consent { min-height: 44px; display: flex; align-items: center; gap: 0.6rem; }
+  .dx .site-footer .newsletter-consent input { width: 22px; height: 22px; flex: none; }
 }
