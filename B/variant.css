@@ -125,3 +125,14 @@ html .variant-b .variant-hero-copy h1 {
 @media (max-width: 380px) {
   .variant-b .variant-hero-panel .variant-form-fields { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Commercial home: services ordered by priority, with real facts. */
+.variant-b .variant-plans .service-cards .check-list { margin: .9rem 0 0; gap: .4rem; }
+.variant-b .variant-plans .service-cards .check-list li { font-size: .88rem; color: #d3d5cc; }
+.variant-b .variant-plans .service-cards article p { flex: 0 0 auto; }
+.variant-b .variant-plans .service-cards article .commercial-inline { margin-top: auto; padding-top: 1rem; }
+.variant-b .variant-plans .service-cards article.is-featured { border-color: rgba(158,196,60,.45); background: #121a0d; }
+.variant-b .home-feature .service-block { border-top: 0; }
+.variant-b .cta-band .gpc-kicker { margin-bottom: .6rem; }
+.variant-b :is(#eventos, #viandas) { scroll-margin-top: 6rem; }
+.variant-b .home-feature .gpc-button-primary { background: var(--green); border-color: var(--green); color: #081008; }
