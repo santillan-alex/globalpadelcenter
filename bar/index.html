@@ -15,10 +15,12 @@
   <meta property="og:image" content="https://globalpadelcenter.com/assets/social-preview.jpg?v=1">
   <link rel="icon" href="../assets/optimized/global-padel-isologo.png">
   <link rel="stylesheet" href="/styles.css?v=comercial-3">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+    <link rel="stylesheet" href="/design.css?v=1">
   <script src="../commercial-config.js?v=comercial-3"></script>
   <script src="../tracking.js" defer></script>
 </head>
-<body data-service="bar" class="has-mobile-cta">
+<body data-service="bar" class="has-mobile-cta dx">
   <header class="gpc-header" data-header>
     <nav class="gpc-nav" aria-label="Principal">
       <a class="gpc-logo" href="../" aria-label="Global Padel Center inicio"><img src="../assets/optimized/global-padel-logo-header.png" alt="Global Padel Center"></a>
@@ -38,6 +40,7 @@
     <section class="service-hero">
       <img class="service-hero-image" src="../assets/optimized/bar-gastronomia-desktop.jpg" alt="Amigas brindando en el bar de Global Padel Center" fetchpriority="high" width="1920" height="1280">
       <div class="service-hero-shade"></div>
+      <svg class="dx-court" viewBox="0 0 200 100" aria-hidden="true" focusable="false"><rect x="1" y="1" width="198" height="98" pathLength="1"/><path class="dx-court-net" d="M100 0V100" pathLength="1"/><path d="M30.5 1V99M169.5 1V99M30.5 50H169.5" pathLength="1"/></svg>
       <div class="gpc-container service-hero-content">
         <p class="gpc-kicker">Bar y gastronomía · Rosario</p>
         <h1>El mejor tercer tiempo<br><span>también se juega acá.</span></h1>
@@ -58,11 +61,18 @@
       </div>
     </section>
 
-    <section class="gpc-container service-block" id="tercer-tiempo">
+    <div class="dx-ticker" aria-hidden="true"><div class="dx-ticker-track"><div class="dx-ticker-group"><span>Tercer tiempo</span><span>Asados</span><span>Baguette de ternera</span><span>Sándwich de milanesa</span><span>Pizzas</span></div><div class="dx-ticker-group"><span>Tercer tiempo</span><span>Asados</span><span>Baguette de ternera</span><span>Sándwich de milanesa</span><span>Pizzas</span></div></div></div>
+
+
+    <section class="gpc-container service-block dx-tt" id="tercer-tiempo">
+      <div class="dx-tt-grid">
+        <div class="dx-tt-stick">
       <p class="gpc-kicker">Tercer tiempo</p>
       <h2>Después del partido, asado</h2>
       <p class="service-lead">De lunes a viernes, para después de jugar. Elegí los cortes y reservá con un día de anticipación.</p>
-      <div class="service-cards">
+      <img class="dx-tt-photo" src="../assets/optimized/story-after-card.jpg" alt="Mesa del bar de Global con picada y bebida, frente a las canchas" loading="lazy" width="760" height="1140">
+        </div>
+      <div class="service-cards dx-tt-cuts">
         <article class="is-featured">
           <span class="service-number">01</span>
           <h3>Vacío y matambre</h3>
@@ -78,6 +88,7 @@
           <h3>Costilla y entraña</h3>
           <p>Opción 3</p>
         </article>
+      </div>
       </div>
       <div class="split-block veggie-row">
         <div>
@@ -159,7 +170,7 @@
     <section class="gpc-container service-block" id="gastronomia">
       <p class="gpc-kicker">Gastronomía todo el día</p>
       <h2>De la mañana a la noche</h2>
-      <div class="service-cards is-four">
+      <div class="service-cards is-four dx-day">
         <article><span class="service-number">01</span><h3>Mañana</h3><p>Café de especialidad y desayunos.</p></article>
         <article><span class="service-number">02</span><h3>Mediodía</h3><p>Almuerzos con menú ejecutivo y <a class="commercial-inline" href="../viandas/" data-track="click_ver_servicio" data-service="viandas" data-section="bar_mediodia">viandas</a>.</p></article>
         <article><span class="service-number">03</span><h3>Tarde</h3><p>Meriendas.</p></article>
@@ -257,5 +268,7 @@
     </footer>
   <script src="../script.js?v=comercial-3"></script>
   <script src="../commercial.js?v=comercial-3" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="/motion.js?v=1" defer></script>
 </body>
 </html>

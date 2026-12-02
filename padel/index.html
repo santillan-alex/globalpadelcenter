@@ -15,10 +15,12 @@
   <meta property="og:image" content="https://globalpadelcenter.com/assets/social-preview.jpg?v=1">
   <link rel="icon" href="../assets/optimized/global-padel-isologo.png">
   <link rel="stylesheet" href="/styles.css?v=comercial-3">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+    <link rel="stylesheet" href="/design.css?v=1">
   <script src="../commercial-config.js?v=comercial-3"></script>
   <script src="../tracking.js" defer></script>
 </head>
-<body data-service="padel" class="has-mobile-cta">
+<body data-service="padel" class="has-mobile-cta dx">
   <header class="gpc-header" data-header>
     <nav class="gpc-nav" aria-label="Principal">
       <a class="gpc-logo" href="../" aria-label="Global Padel Center inicio"><img src="../assets/optimized/global-padel-logo-header.png" alt="Global Padel Center"></a>
@@ -38,6 +40,7 @@
     <section class="service-hero">
       <img class="service-hero-image" src="../assets/optimized/gallery-gallery-court-desktop.jpg" alt="Cancha de pádel indoor en Global Padel Center" fetchpriority="high">
       <div class="service-hero-shade"></div>
+      <svg class="dx-court" viewBox="0 0 200 100" aria-hidden="true" focusable="false"><rect x="1" y="1" width="198" height="98" pathLength="1"/><path class="dx-court-net" d="M100 0V100" pathLength="1"/><path d="M30.5 1V99M169.5 1V99M30.5 50H169.5" pathLength="1"/></svg>
       <div class="gpc-container service-hero-content">
         <p class="gpc-kicker">Pádel · Rosario</p>
         <h1>Armá tu partido.<br><span>Nosotros ponemos la cancha.</span></h1>
@@ -48,6 +51,9 @@
         </div>
       </div>
     </section>
+
+    <div class="dx-ticker" aria-hidden="true"><div class="dx-ticker-track"><div class="dx-ticker-group"><span>Césped Forbex 1500</span><span>Iluminación LED profesional</span><span>Vestuarios climatizados</span><span>Clases</span><span>Torneos</span></div><div class="dx-ticker-group"><span>Césped Forbex 1500</span><span>Iluminación LED profesional</span><span>Vestuarios climatizados</span><span>Clases</span><span>Torneos</span></div></div></div>
+
 
     <section class="gpc-container service-overview">
       <p class="gpc-kicker">La propuesta</p>
@@ -178,5 +184,7 @@
     </footer>
   <script src="../script.js?v=comercial-3"></script>
   <script src="../commercial.js?v=comercial-3" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="/motion.js?v=1" defer></script>
 </body>
 </html>

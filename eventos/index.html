@@ -15,10 +15,12 @@
   <meta property="og:image" content="https://globalpadelcenter.com/assets/social-preview.jpg?v=1">
   <link rel="icon" href="../assets/optimized/global-padel-isologo.png">
   <link rel="stylesheet" href="/styles.css?v=comercial-3">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+    <link rel="stylesheet" href="/design.css?v=1">
   <script src="../commercial-config.js?v=comercial-3"></script>
   <script src="../tracking.js" defer></script>
 </head>
-<body data-service="eventos" class="has-mobile-cta">
+<body data-service="eventos" class="has-mobile-cta dx">
   <header class="gpc-header" data-header>
     <nav class="gpc-nav" aria-label="Principal">
       <a class="gpc-logo" href="../" aria-label="Global Padel Center inicio"><img src="../assets/optimized/global-padel-logo-header.png" alt="Global Padel Center"></a>
@@ -38,6 +40,7 @@
     <section class="service-hero">
       <img class="service-hero-image" src="../assets/optimized/story-eventos-view.jpg" alt="Evento en Global Padel Center" fetchpriority="high">
       <div class="service-hero-shade"></div>
+      <svg class="dx-court" viewBox="0 0 200 100" aria-hidden="true" focusable="false"><rect x="1" y="1" width="198" height="98" pathLength="1"/><path class="dx-court-net" d="M100 0V100" pathLength="1"/><path d="M30.5 1V99M169.5 1V99M30.5 50H169.5" pathLength="1"/></svg>
       <div class="gpc-container service-hero-content">
         <p class="gpc-kicker">Eventos en Global · Rosario</p>
         <h1>Tu próximo evento<br><span>se festeja en Global.</span></h1>
@@ -57,6 +60,9 @@
         <div class="fact"><span class="fact-label">Llegada</span><strong>Estacionamiento cubierto gratis</strong><p>Entre Ríos 542, Rosario.</p></div>
       </div>
     </section>
+
+    <div class="dx-ticker" aria-hidden="true"><div class="dx-ticker-track"><div class="dx-ticker-group"><span>Cumpleaños</span><span>Eventos corporativos</span><span>After office</span><span>Torneos privados</span><span>Catas de vinos</span></div><div class="dx-ticker-group"><span>Cumpleaños</span><span>Eventos corporativos</span><span>After office</span><span>Torneos privados</span><span>Catas de vinos</span></div></div></div>
+
 
     <section class="gpc-container service-block" id="tipos">
       <p class="gpc-kicker">Qué podés organizar</p>
@@ -83,14 +89,14 @@
       <p class="gpc-kicker">Espacios y capacidad</p>
       <h2>Elegí dónde lo hacemos</h2>
       <p class="service-lead">No hay mínimo de personas. Podés contratar solo el bar, solo la terraza, o sumarle canchas a cualquiera de los dos.</p>
-      <div class="service-cards">
+      <div class="service-cards dx-spaces">
         <article>
-          <span class="service-number">01</span>
+          <span class="service-number">01</span><span class="dx-cap" aria-hidden="true">80</span>
           <h3>Bar · 1er piso</h3>
           <p><strong>Hasta 80 personas.</strong> Bar de estilo industrial, acústico y vidriado, con el pádel de fondo.</p>
         </article>
         <article>
-          <span class="service-number">02</span>
+          <span class="service-number">02</span><span class="dx-cap" aria-hidden="true">120</span>
           <h3>Terraza · 2do piso</h3>
           <p><strong>Hasta 120 personas.</strong> Terraza semicubierta con parrillero, para cumpleaños y eventos corporativos.</p>
         </article>
@@ -282,5 +288,7 @@
     </footer>
   <script src="../script.js?v=comercial-3"></script>
   <script src="../commercial.js?v=comercial-3" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="/motion.js?v=1" defer></script>
 </body>
 </html>
