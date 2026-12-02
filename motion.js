@@ -36,7 +36,13 @@
 
   /* ---------- Partir títulos en palabras (y letras para el h1) ---------- */
   function split(el, chars) {
-    const label = el.textContent.replace(/\s+/g, ' ').trim();
+    const parts = [];
+    const read = node => node.childNodes.forEach(ch => {
+      if (ch.nodeType === 3) parts.push(ch.textContent);
+      else if (ch.nodeType === 1) { parts.push(' '); read(ch); parts.push(' '); }
+    });
+    read(el);
+    const label = parts.join('').replace(/\s+/g, ' ').trim();
     const walk = node => {
       [...node.childNodes].forEach(child => {
         if (child.nodeType === 3) {
@@ -85,6 +91,20 @@
     const final = el.textContent;
     const len = final.length;
     const o = { p: 0 };
+    let run = null;
+    const begin = () => {
+      if (run) return;
+      el.textContent = '';
+      const keep = document.createElement('gpc-t');
+      keep.className = 'fx-scr-keep';
+      keep.textContent = final;
+      run = document.createElement('gpc-t');
+      run.className = 'fx-scr-run';
+      run.setAttribute('aria-hidden', 'true');
+      el.classList.add('fx-scr');
+      el.append(keep, run);
+    };
+    const end = () => { el.classList.remove('fx-scr'); el.textContent = final; };
     const render = () => {
       const n = Math.floor(o.p * len);
       let s = '';
@@ -96,14 +116,16 @@
         else if (/[A-ZÁÉÍÓÚÑ]/.test(c)) s += GLYPHS[Math.floor(Math.random() * 26)];
         else s += c;
       }
-      el.textContent = s;
+      run.textContent = s;
     };
-    const vars = { p: 1, duration, delay, ease: 'power1.inOut', onUpdate: render, onComplete: () => { el.textContent = final; } };
+    const vars = { p: 1, duration, delay, ease: 'power1.inOut', onStart: begin, onUpdate: () => { begin(); render(); }, onComplete: end };
     if (trigger) vars.scrollTrigger = { trigger, start: 'top 88%', once: true };
     gsap.to(o, vars);
   }
 
   const mm = gsap.matchMedia();
+  /* Lo que no se ve en el primer pantallazo se arma cuando el navegador queda libre (sin tareas largas al cargar). */
+  const idle = (fn, timeout = 1500) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout }) : setTimeout(fn, 200));
 
   /* =================== Para todos (celular incluido) =================== */
   mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -128,6 +150,10 @@
       else scramble(el, { duration: 1, delay: 0.75 + i * 0.1 });
     });
 
+  });
+
+  idle(() => mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const heroImg = document.querySelector('.service-hero-image');
     /* 2. Al bajar, la foto del hero se aleja y el texto sube más rápido (profundidad). */
     const hero = document.querySelector('.service-hero');
     if (hero && heroImg) {
@@ -218,10 +244,10 @@
       root.classList.remove('dx-gsap');
       tracks.forEach(({ el }) => { el.style.animation = ''; });
     };
-  });
+  }), 700);
 
   /* =================== Escritorio con mouse =================== */
-  mm.add('(prefers-reduced-motion: no-preference) and (min-width: 1024px) and (pointer: fine)', () => {
+  idle(() => mm.add('(prefers-reduced-motion: no-preference) and (min-width: 1024px) and (pointer: fine)', () => {
     if (!desktopFx()) return;
     root.classList.add('fx-desk');
     const cleanups = [];
@@ -253,10 +279,17 @@
       /* El visor de historias sale de la sección fijada para quedar por encima de todo. */
       const viewer = gallery.querySelector('[data-stories-viewer]');
       if (viewer) document.body.appendChild(viewer);
+      /* Escenario pegajoso (position: sticky): no hay pin ni saltos de layout. */
+      const stage = document.createElement('div');
+      stage.className = 'fx-hstage';
+      while (gallery.firstChild) stage.appendChild(gallery.firstChild);
+      gallery.appendChild(stage);
       const dist = () => Math.max(0, strip.scrollWidth - window.innerWidth + 48);
+      const setH = () => { gallery.style.height = Math.round(window.innerHeight + dist()) + 'px'; };
+      setH();
       const tween = gsap.to(strip, {
         x: () => -dist(), ease: 'none',
-        scrollTrigger: { trigger: gallery, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 }
+        scrollTrigger: { trigger: gallery, start: 'top top', end: () => '+=' + dist(), scrub: 0.6, invalidateOnRefresh: true, onRefreshInit: setH }
       });
       gsap.utils.toArray(strip.children).forEach(card => {
         gsap.fromTo(card, { rotate: 4, yPercent: 8 }, {
@@ -272,10 +305,16 @@
         const p = gsap.utils.clamp(0, 1, (card.offsetLeft - window.innerWidth * 0.3) / Math.max(1, dist()));
         const y = st.start + p * (st.end - st.start);
         if (window.__gpcLenis) window.__gpcLenis.scrollTo(y, { immediate: true }); else window.scrollTo(0, y);
-        requestAnimationFrame(() => { gallery.scrollLeft = 0; strip.parentElement.scrollLeft = 0; });
+        requestAnimationFrame(() => { gallery.scrollLeft = 0; stage.scrollLeft = 0; });
       };
       strip.addEventListener('focusin', onFocus);
-      cleanups.push(() => { strip.removeEventListener('focusin', onFocus); gallery.classList.remove('fx-hscroll'); });
+      cleanups.push(() => {
+        strip.removeEventListener('focusin', onFocus);
+        while (stage.firstChild) gallery.insertBefore(stage.firstChild, stage);
+        stage.remove();
+        gallery.style.height = '';
+        gallery.classList.remove('fx-hscroll');
+      });
     }
 
     /* Botones con imán. */
@@ -305,8 +344,6 @@
     const cy = gsap.quickTo(cursor, 'y', { duration: 0.45, ease: 'power3' });
     const labels = [
       ['form, .inquiry-panel, input, select, textarea, .stories-viewer, iframe', null, 'is-off'],
-      ['a[href*="fu.do"]', 'Pedir'],
-      ['a[href*="wa.me"], [data-wa-service]', 'WhatsApp'],
       ['.story-card', 'Ver'],
       ['a, button, summary, label', null, 'is-link']
     ];
@@ -367,7 +404,7 @@
       const enter = () => {
         img.style.filter = `url(#${id})`;
         gsap.timeline({ onUpdate: apply })
-          .to(st, { s: 46, o: 7, f: 0.014, duration: 0.45, ease: 'power2.out', overwrite: true })
+          .to(st, { s: 12, o: 2.5, f: 0.011, duration: 0.45, ease: 'power2.out', overwrite: true })
           .to(st, { s: 0, o: 0, f: 0.008, duration: 1.1, ease: 'power3.out' });
       };
       const leave = () => {
@@ -386,8 +423,9 @@
     document.body.appendChild(grain);
     cleanups.push(() => grain.remove());
 
+    requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => { root.classList.remove('fx-desk'); cleanups.forEach(fn => fn()); };
-  });
+  }), 1200);
 
   /* =================== Lo pesado, cuando la página ya cargó =================== */
   function loadScript(src) {
@@ -401,7 +439,6 @@
       document.head.appendChild(s);
     });
   }
-  const idle = fn => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 300));
 
   function heavy() {
     if (!desktopFx()) return;
@@ -444,7 +481,7 @@
         api = window.GPCHeroGL({
           host: homeHost,
           area: document.querySelector('.scene-hero') || homeHost,
-          src: '/assets/optimized/hero-global-hero-desktop.jpg',
+          src: (document.querySelector('link[rel="preload"][as="image"]') || {}).href || '/assets/optimized/hero-global-hero-desktop.jpg',
           focus: [0.5, 0.5],
           dim: 0.86,
           before: homeHost.firstChild,
