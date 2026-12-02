@@ -16,7 +16,7 @@
   --dx-dim: rgba(244, 240, 231, 0.86);
   --dx-rule: rgba(244, 240, 231, 0.14);
   --dx-ink-dark: #081008;
-  --dx-display: "Bounded Trial", "Clash Display", "Satoshi", system-ui, sans-serif;
+  --dx-display: "GPC Display", "Bounded Trial", "Clash Display", "Satoshi", system-ui, sans-serif;
   --dx-head: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --dx-body: "Barlow", "Helvetica Neue", Arial, system-ui, sans-serif;
   --dx-out: cubic-bezier(0.16, 1, 0.3, 1);
