@@ -433,7 +433,7 @@
   letter-spacing: -0.05em;
   transition: color 0.5s ease, transform 0.6s var(--dx-out);
 }
-.dx-motion .dx .commercial-page .service-cards.dx-tt-cuts > article:not(.is-active) > h3 { color: rgba(244, 240, 231, 0.26); }
+.dx-motion .dx .commercial-page .service-cards.dx-tt-cuts > article:not(.is-active) > h3 { color: rgba(244, 240, 231, 0.62); }
 .dx-motion .dx .commercial-page .service-cards.dx-tt-cuts > article.is-active > h3 { transform: translateX(0.4rem); }
 
 /* ---------- Preguntas ---------- */
@@ -565,7 +565,7 @@
   .dx-court > :nth-child(2) { animation-delay: 0.7s; }
   .dx-court > :nth-child(3) { animation-delay: 1s; }
   .dx .service-hero-image { animation: dx-settle 1.8s var(--dx-out) both; }
-  .dx :is(.commercial-page h1, .scene-hero h1) { animation: dx-wipe 1s var(--dx-out) 0.1s both; }
+  .dx :is(.commercial-page h1, .scene-hero h1) { animation: dx-wipe 1s var(--dx-out) 0.1s backwards; }
   .dx-ticker-track { animation: dx-marquee 42s linear infinite; }
   .dx-ticker:hover .dx-ticker-track { animation-play-state: paused; }
 
@@ -574,7 +574,7 @@
 }
 @keyframes dx-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes dx-settle { from { transform: scale(1.08); } to { transform: scale(1); } }
-@keyframes dx-wipe { from { clip-path: inset(0 0 100% 0); transform: translateY(0.25em); } to { clip-path: inset(0 0 -10% 0); transform: none; } }
+@keyframes dx-wipe { from { clip-path: inset(-0.5em -0.2em 100% -0.2em); transform: translateY(0.25em); } to { clip-path: inset(-0.5em -0.2em -0.35em -0.2em); transform: none; } }
 @keyframes dx-marquee { to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -698,3 +698,63 @@ html:has(body.dx) { color-scheme: dark; }
 .dx .dx-cap, .dx .story-stats strong { font-variant-numeric: tabular-nums; }
 .dx .dx-cap { min-width: 3ch; }
 .dx .cta-band .cta-band-inner p:not(.gpc-kicker) { color: rgba(8, 16, 8, 0.86); font-weight: 500; }
+
+/* =====================================================================
+   Correcciones de la revisión UX
+   ===================================================================== */
+/* Activo con brillo pleno + acento lima, para que el cambio se siga notando */
+.dx-motion .dx .commercial-page .service-cards.dx-tt-cuts > article.is-active > h3 { color: var(--dx-chalk); }
+.dx-motion .dx .commercial-page .service-cards.dx-tt-cuts > article.is-active { box-shadow: inset 3px 0 0 var(--dx-lime); padding-left: 1.2rem; }
+
+/* Las líneas de cancha nunca pasan detrás del texto: se ven solo del lado de la foto */
+.dx .service-hero .dx-court {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0 52%, #000 78%);
+  mask-image: linear-gradient(90deg, transparent 0 52%, #000 78%);
+}
+.dx.variant-b .variant-hero-photo .dx-court {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0 30%, #000 60%);
+  mask-image: linear-gradient(90deg, transparent 0 30%, #000 60%);
+}
+@media (max-width: 1100px) { .dx.variant-b .variant-hero-photo .dx-court { display: none; } }
+@media (max-width: 680px) { .dx .service-hero .dx-court { display: none; } }
+
+/* Hero del bar: el cartel blanco de fondo no queda detrás del texto */
+.dx[data-service="bar"] .service-hero-image { object-position: 70% 60%; }
+@media (max-width: 680px) {
+  .dx .service-hero-shade {
+    background:
+      linear-gradient(180deg, rgba(6, 7, 6, 0.82) 0%, rgba(6, 7, 6, 0.6) 38%, rgba(6, 7, 6, 0.78) 70%, var(--dx-night) 100%);
+  }
+  .dx[data-service="bar"] .service-hero-image { object-position: 78% 75%; }
+}
+
+/* Tarjeta del bar en la home: gente al frente, cartel fuera de cuadro */
+.dx-b-bar .dx-b-img { object-position: center 72%; }
+.dx.variant-b .variant-plans .dx-bento > article.dx-b-bar::after {
+  background: linear-gradient(0deg, rgba(6, 7, 6, 0.97) 38%, rgba(6, 7, 6, 0.7) 70%, rgba(6, 7, 6, 0.35));
+}
+
+/* Pasos: tablero negro con líneas lima; el azul queda como acento en los números */
+.dx .steps { border-color: rgba(158, 196, 60, 0.7); background: var(--dx-glass); }
+.dx .steps li { border-left-color: rgba(158, 196, 60, 0.35); color: rgba(244, 240, 231, 0.88); }
+.dx .steps li::before { color: #3fa9e6; }
+.dx .steps strong { color: var(--dx-chalk); }
+@media (max-width: 860px) { .dx .steps li { border-top-color: rgba(158, 196, 60, 0.35); } }
+
+/* Ritmo: menos aire muerto entre secciones */
+.dx .service-block { padding-block: clamp(2.75rem, 5.5vw, 4.5rem); }
+.dx .commercial-page .service-cards > article:last-child { padding-bottom: clamp(1.2rem, 2.4vw, 1.8rem); }
+@media (max-width: 980px) {
+  .dx .bar-story, .dx .bar-story .bar-content { min-height: 0; }
+  .dx .bar-story .bar-content { padding: 4.5rem 0 3rem; }
+}
+@media (max-width: 680px) {
+  .dx .cta-band-inner { padding-block: 2.5rem; }
+}
+
+/* Lectura en móvil: cuerpo ≥17px, datos y leyendas ≥15px */
+@media (max-width: 860px) {
+  html body.dx.dx main :is(p, li):not(.gpc-kicker):not(.form-preview) { font-size: 1.0625rem; line-height: 1.6; }
+  html body.dx.dx main .dx-tt-cuts > article > p { font-size: 1rem; }
+  html body.dx.dx :is(.fact-label, .menu-course span, .card-tag, .story-stat p span, .story-card-content small, .story-card-content em, .field-label small, .form-consent, .form-consent a, .map-enable, .location-details span, .bar-features li) { font-size: 0.9375rem; }
+}
