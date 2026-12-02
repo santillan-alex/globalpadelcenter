@@ -1,0 +1,295 @@
+/* =====================================================================
+   Global Padel Center — v3 "Luz de cancha"
+   Capa de efectos sobre design.css. Todo es mejora progresiva:
+   sin JS, sin WebGL o con "reducir movimiento" la página queda como v2.
+   ===================================================================== */
+
+:root {
+  --fx-glow: 0 0 0 1px rgba(158, 196, 60, 0.55), 0 0 22px rgba(158, 196, 60, 0.45), 0 0 60px rgba(158, 196, 60, 0.2);
+}
+
+/* ---------- Arreglos de lectura ---------- */
+/* Bar y gastronomía (home): el título pisaba el cartel de la foto.
+   La foto se corre a la derecha y el texto va sobre un paño oscuro a la izquierda. */
+.dx.variant-b .variant-plans .dx-bento .dx-b-bar .dx-b-img { object-position: 92% 38%; }
+.dx.variant-b .variant-plans .dx-bento > article.dx-b-bar::after {
+  background:
+    linear-gradient(90deg, rgba(6, 7, 6, 0.97) 0%, rgba(6, 7, 6, 0.92) 46%, rgba(6, 7, 6, 0.35) 70%, rgba(6, 7, 6, 0.05) 100%),
+    linear-gradient(0deg, rgba(6, 7, 6, 0.6), transparent 45%);
+}
+.dx.variant-b .variant-plans .dx-bento .dx-b-bar > :not(.dx-b-img) { max-width: 56%; }
+@media (max-width: 1100px) {
+  /* En pantallas angostas la foto va arriba, sola, y el texto abajo sobre negro. */
+  .dx.variant-b .variant-plans .dx-bento .dx-b-bar { padding-top: clamp(12rem, 46vw, 16rem); }
+  .dx.variant-b .variant-plans .dx-bento .dx-b-bar .dx-b-img { height: clamp(13rem, 48vw, 17rem); bottom: auto; object-position: 50% 62%; }
+  .dx.variant-b .variant-plans .dx-bento > article.dx-b-bar::after {
+    background: linear-gradient(0deg, var(--dx-glass) calc(100% - clamp(13rem, 48vw, 17rem) + 0.5rem), rgba(11, 17, 12, 0.4) calc(100% - clamp(13rem, 48vw, 17rem) + 4rem), transparent);
+  }
+  .dx.variant-b .variant-plans .dx-bento .dx-b-bar > :not(.dx-b-img) { max-width: none; }
+}
+
+/* Historias: textos chicos llevados a un tamaño que se lee. */
+.dx .story-card small { font-size: 0.98rem; color: rgba(244, 240, 231, 0.86); max-width: 16rem; }
+.dx .story-card em { font-size: 0.9rem; letter-spacing: 0.02em; text-transform: none; color: var(--dx-lime-hi); }
+
+/* ---------- Títulos partidos en palabras / letras ---------- */
+.fx-split .fx-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.14em 0.02em 0.1em;
+  margin: -0.14em -0.02em -0.1em;
+}
+.fx-split .fx-wi, .fx-split .fx-c { display: inline-block; will-change: transform; }
+.fx-split.fx-done .fx-w { overflow: visible; }
+.fx-split.fx-done .fx-wi, .fx-split.fx-done .fx-c { will-change: auto; }
+html.fx .dx :is(.commercial-page h1, .scene-hero h1) { animation: none; }
+
+/* ---------- Luz: barrido sobre la foto del hero (versión liviana, sin WebGL) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .dx .service-hero-shade::after,
+  .dx.variant-b .variant-hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: -20% -60%;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 42%, rgba(211, 247, 131, 0.16) 49%, rgba(255, 255, 255, 0.2) 50%, rgba(211, 247, 131, 0.16) 51%, transparent 58%);
+    mix-blend-mode: screen;
+    transform: translateX(-60%);
+    animation: fx-sweep 7s cubic-bezier(0.65, 0, 0.35, 1) 1.2s infinite;
+  }
+  .dx .service-hero-shade { overflow: hidden; }
+  .fx-gl-on .service-hero-shade::after,
+  .fx-gl-on.variant-hero-photo::after { display: none; }
+}
+@keyframes fx-sweep {
+  0% { transform: translateX(-60%); }
+  45%, 100% { transform: translateX(60%); }
+}
+
+/* ---------- WebGL del hero ---------- */
+.fx-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+.fx-gl-on > .fx-gl { opacity: 1; }
+.service-hero > .fx-gl { z-index: -2; }
+.dx.variant-b .variant-hero-photo > .fx-gl { z-index: 0; }
+/* La home lleva sus fundidos a negro por encima del canvas. */
+.dx.variant-b .variant-hero-photo.fx-gl-on::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #060706, transparent 26%),
+    linear-gradient(0deg, #060706, transparent 15%, transparent 82%, rgba(6, 7, 6, 0.35));
+}
+.dx.variant-b .variant-hero-photo .dx-court { z-index: 2; }
+
+/* ---------- Cursor (solo escritorio con mouse) ---------- */
+.fx-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.fx-cursor.is-on { opacity: 1; }
+.fx-cursor.is-off { opacity: 0; }
+.fx-cursor::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(158, 196, 60, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(158, 196, 60, 0.35);
+  transition: transform 0.35s var(--dx-out), background-color 0.35s ease, border-color 0.35s ease;
+}
+.fx-cursor.is-link::before { transform: scale(1.6); background-color: rgba(158, 196, 60, 0.12); }
+.fx-cursor.is-label::before { transform: translate(30px, 30px) scale(2.2); background-color: var(--dx-lime); border-color: var(--dx-lime); box-shadow: 0 0 40px rgba(158, 196, 60, 0.55); }
+.fx-cursor-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  color: var(--dx-ink-dark);
+  font: 700 0.95rem/1 var(--dx-body);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.35s var(--dx-out);
+}
+.fx-cursor.is-label .fx-cursor-label { opacity: 1; transform: translate(calc(-50% + 30px), calc(-50% + 30px)) scale(1); }
+
+/* ---------- Grano de película ---------- */
+.fx-grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: fx-grain 0.9s steps(5) infinite;
+}
+@keyframes fx-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-6%, -2%); }
+  80% { transform: translate(5%, 4%); }
+  100% { transform: translate(0, 0); }
+}
+
+.fx-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- Brillo de las luces de cancha en los CTA ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .dx .gpc-button-primary { transition: box-shadow 0.35s ease, background-color 0.25s ease, transform 0.25s ease; }
+  .dx .gpc-button-primary:hover { box-shadow: var(--fx-glow); }
+  .dx.variant-b .variant-plans .dx-bento > article { transition: border-color 0.3s ease, box-shadow 0.4s ease; }
+  .dx.variant-b .variant-plans .dx-bento > article:hover { box-shadow: 0 0 0 1px rgba(158, 196, 60, 0.6), 0 0 48px rgba(158, 196, 60, 0.14); }
+}
+
+/* ---------- "Así se vive Global" de costado (escritorio) ---------- */
+@media (min-width: 1024px) {
+  .fx-hscroll {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    padding-block: 6.5rem 2rem;
+  }
+  .fx-hscroll .gallery-head { margin-bottom: clamp(1.5rem, 3vh, 2.5rem); }
+  .fx-hscroll .global-stories {
+    display: flex;
+    width: max-content;
+    margin-inline: 0;
+    padding-inline: max(1.3rem, calc((100vw - 1400px) / 2)) 4rem;
+    gap: 1.25rem;
+    will-change: transform;
+  }
+  .fx-hscroll .story-card {
+    flex: none;
+    width: clamp(20rem, 27vw, 27rem);
+    min-height: 0;
+    height: min(50vh, 30rem);
+  }
+  .fx-hscroll .story-card strong { font-size: clamp(1.6rem, 2.2vw, 2.2rem); }
+}
+
+/* ---------- Transiciones entre páginas (View Transitions, navegadores que las soportan) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .gpc-header { view-transition-name: gpc-header; }
+  ::view-transition-old(root) { animation: fx-vt-out 0.45s cubic-bezier(0.7, 0, 0.84, 0) both; }
+  ::view-transition-new(root) { animation: fx-vt-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  ::view-transition-group(gpc-header) { animation-duration: 0.5s; }
+}
+@keyframes fx-vt-out { to { opacity: 0.2; transform: scale(0.96); filter: blur(4px); } }
+@keyframes fx-vt-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ---------- Animaciones atadas al scroll en CSS (mejora progresiva) ---------- */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dx .gpc-progress {
+      transform-origin: 0 50%;
+      animation: fx-progress linear both;
+      animation-timeline: scroll(root block);
+      box-shadow: 0 0 12px rgba(158, 196, 60, 0.7);
+    }
+    /* Si GSAP no llegó a cargar, las fotos igual se destapan al entrar. */
+    html:not(.fx) .dx :is(.split-block > img, .photo-strip img) {
+      animation: fx-unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes fx-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fx-unveil { from { clip-path: inset(30% 0 0 0); opacity: 0.4; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+
+/* ---------- Lenis ---------- */
+html.fx-smooth, html.fx-smooth body { height: auto; }
+html.fx-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-cursor, .fx-grain, .fx-gl { display: none !important; }
+}
+
+/* =====================================================================
+   Lectura en el celular (revisión v2): texto corrido ≥ 17px, apoyos ≥ 15px.
+   ===================================================================== */
+@media (max-width: 680px) {
+  html body.dx main :is(p, li, .service-lead, .service-intro, .note-line, .note-line strong, .commercial-inline, .chip-row span, .bar-features li, .location-details span, .check-list li, .steps li),
+  html body.dx main :is(.hero-description, .inquiry-intro, .variant-plans-intro, .gallery-subtitle, .sponsors-subtitle, .bar-copy > p, .contact-intro > p, .gpc-kicker, .gpc-kicker span),
+  html body.dx.variant-b .variant-plans .dx-bento > article p,
+  html body.dx .service-hero-content > p:not(.gpc-kicker) {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  html body.dx main :is(.fact p, .fact-label, .menu-course span, .field-label, .field-label small, .form-consent, .form-consent a, .form-preview, .card-tag, .story-stat p span, .story-card small, .story-card em, .map-enable) {
+    font-size: 0.9375rem;
+  }
+  html body.dx main .fact p { line-height: 1.45; }
+  html body.dx main .form-consent span { font-size: 0.9375rem; }
+  html body.dx.variant-b .variant-plans .dx-bento .check-list li { font-size: 1.0625rem; }
+  html body.dx .scene-hero .variant-hero-copy .gpc-kicker { font-size: 1.0625rem; }
+  /* Menos aire muerto entre secciones */
+  .dx .service-block { padding-block: 2.75rem; }
+  .dx.variant-b .variant-plans .story-stats { margin-top: 1.5rem; }
+  .dx.variant-b .bar-story .bar-content { padding-block: 4rem 3rem; }
+  .dx.variant-b .events-tournaments { padding-block: 4rem; }
+  .dx.variant-b .experience-gallery { padding-block: 4rem; }
+  .dx.variant-b .cta-band { padding-block: 0; }
+}
+
+/* Tercer tiempo: los cortes que no están activos siguen leyéndose (contraste AA). */
+.dx-motion .dx .commercial-page .service-cards.dx-tt-cuts > article:not(.is-active) > h3 { color: rgba(244, 240, 231, 0.62); }
+
+/* Líneas de cancha del hero: decorativas, lejos de los títulos. */
+.dx .service-hero .dx-court { right: -24%; top: auto; bottom: -6%; width: min(56vw, 820px); opacity: 0.32; }
+@media (max-width: 860px) { .dx .service-hero .dx-court { display: none; } }
+
+/* Pasos de reserva: negro con borde lima; el azul queda como acento del número. */
+.dx .steps { background: var(--dx-glass); border-color: rgba(158, 196, 60, 0.6); }
+.dx .steps li { border-left-color: rgba(158, 196, 60, 0.3); }
+.dx .steps li::before { color: var(--dx-lime); }
+.dx .steps strong { color: var(--dx-chalk); }
+.dx .steps li:nth-child(n) { box-shadow: inset 0 3px 0 0 var(--dx-blue); }
+@media (max-width: 860px) { .dx .steps li { border-top-color: rgba(158, 196, 60, 0.3); } }
+
+/* Bar: la foto del hero se corre para que el cartel no quede detrás del texto. */
+body[data-service="bar"].dx .service-hero-image { object-position: 88% 50%; }
+body[data-service="bar"].dx .service-hero-shade {
+  background:
+    linear-gradient(90deg, rgba(6, 7, 6, 0.96) 0%, rgba(6, 7, 6, 0.9) 42%, rgba(6, 7, 6, 0.35) 72%, rgba(6, 7, 6, 0.15)),
+    linear-gradient(0deg, #060706, transparent 35%);
+}
+@media (max-width: 680px) {
+  body[data-service="bar"].dx .service-hero-image { object-position: 100% 50%; }
+  body[data-service="bar"].dx .service-hero-shade { background: linear-gradient(0deg, #060706 30%, rgba(6, 7, 6, 0.82) 62%, rgba(6, 7, 6, 0.6)); }
+}
+
+/* La animación de v2 del título dejaba un recorte que cortaba los acentos. */
+@keyframes dx-wipe {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(0.25em); }
+  to { clip-path: inset(-0.5em -0.2em -0.3em -0.2em); transform: none; }
+}
