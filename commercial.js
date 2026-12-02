@@ -15,18 +15,19 @@
     padel: 'Hola Global, quiero consultar turnos disponibles para jugar al pádel.',
     padel_clases: 'Hola Global, quiero info sobre clases de pádel para mi nivel.',
     padel_torneos: 'Hola Global, quiero saber cuándo es el próximo torneo y en qué categoría me puedo anotar.',
-    eventos: 'Hola Global, quiero cotizar un evento. Somos aprox. __ personas y la fecha sería __.',
-    eventos_corporativo: 'Hola Global, quiero cotizar un evento para mi empresa. Seríamos aprox. __ personas.',
-    eventos_cumple: 'Hola Global, quiero festejar mi cumple en Global. Seríamos aprox. __ personas.',
+    eventos: 'Hola Global, quiero cotizar un evento. Somos unas __ personas y la fecha sería __.',
+    eventos_corporativo: 'Hola Global, quiero cotizar un evento para mi empresa. Somos unas __ personas.',
+    eventos_cumple: 'Hola Global, quiero festejar mi cumple en Global. Somos unas __ personas.',
     bar: 'Hola Global, quiero reservar una mesa en el bar.',
     bar_menu: 'Hola Global, ¿me pasan la carta del bar?',
-    bar_tercer_tiempo: 'Hola Global, quiero reservar un tercer tiempo con asado. Opción: __. Somos __ y sería el día __.',
+    bar_tercer_tiempo: 'Hola Global, quiero reservar un tercer tiempo con asado. Opción: __. Somos unas __ personas y sería el día __.',
     viandas: 'Hola Global, quiero pedir viandas. ¿Me pasan el menú de esta semana?',
     viandas_convenio: 'Hola Global, quiero un convenio de viandas para mi empresa.'
   };
   const pageService = document.body?.dataset.service || 'general';
   document.querySelectorAll('[data-wa-service]').forEach(link => {
-    const service = link.dataset.waService;
+    // data-wa-service="page" (shared footer) uses the page's own service number and message.
+    const service = link.dataset.waService === 'page' ? (config.phones?.[pageService] ? pageService : 'general') : link.dataset.waService;
     const phone = config.phones?.[service] || config.phones?.general;
     const key = link.dataset.waMessage || service;
     if (phone) link.href = `https://wa.me/${phone}?text=${encodeURIComponent(messages[key] || messages[service] || messages.general)}`;
