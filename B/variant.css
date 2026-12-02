@@ -136,3 +136,10 @@ html .variant-b .variant-hero-copy h1 {
 .variant-b .cta-band .gpc-kicker { margin-bottom: .6rem; }
 .variant-b :is(#eventos, #viandas) { scroll-margin-top: 6rem; }
 .variant-b .home-feature .gpc-button-primary { background: var(--green); border-color: var(--green); color: #081008; }
+/* First mobile screen: keep the form heading and first fields visible at 390x844. */
+@media (max-width: 680px) {
+  .variant-b .variant-hero-secondary { display: none; }
+  .variant-b .variant-hero-photo { aspect-ratio: 4.2 / 1; }
+  .variant-b .scene-hero .variant-hero-grid { padding-block: 5.2rem 1.5rem; gap: .8rem; }
+  .variant-b .variant-hero-copy .hero-description { margin: .55rem 0 .7rem; }
+}
