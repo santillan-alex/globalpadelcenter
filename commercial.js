@@ -52,7 +52,7 @@
     const status = form.querySelector('.newsletter-status');
     const button = form.querySelector('[type=submit]');
     const ready = config.newsletterEnabled === true && typeof config.newsletterEndpoint === 'string' && config.newsletterEndpoint.startsWith('/') && !config.newsletterEndpoint.startsWith('//');
-    form.querySelector('[data-newsletter-notice]').textContent = ready ? '' : 'Modo prueba';
+    if (!ready) { form.hidden = true; return; }
     let sending = false;
     form.addEventListener('submit', async event => {
       event.preventDefault();
@@ -76,8 +76,7 @@
     const button = form.querySelector('[type=submit]');
     const notice = form.querySelector('[data-form-notice]');
     const ready = config.formsEnabled === true;
-    notice.textContent = ready ? '' : 'Versión de prueba: este formulario permite revisar el recorrido. No envía ni guarda tus datos.';
-    if (!ready) button.textContent = 'Probar formulario';
+    if (notice) notice.textContent = '';
     if (form.dataset.formPlacement === 'hero_b') button.disabled = false;
     const date = form.querySelector('[name=date]');
     if (date) {
@@ -96,7 +95,24 @@
       if (sending || !form.reportValidity()) return;
       const data = Object.fromEntries(new FormData(form));
       if (data.website) return;
-      if (!ready) { status.textContent = 'Prueba completada. No se envió ninguna consulta. Falta conectar la recepción de formularios.'; return; }
+      if (!ready) {
+        // Mientras no haya receptor de formularios, la consulta sale por WhatsApp ya escrita.
+        const service = config.phones?.[data.service] ? data.service : (config.phones?.[pageService] ? pageService : 'general');
+        const labels = { service: 'Me interesa', eventType: 'Tipo de evento', date: 'Fecha', time: 'Horario', guests: 'Personas', space: 'Espacio', food: 'Comida', company: 'Empresa', employees: 'Empleados', email: 'Email', message: 'Mensaje' };
+        const names = { eventos: 'Eventos', viandas: 'Viandas', bar: 'Bar / Gastronomía', padel: 'Pádel', general: 'Consulta general' };
+        const lines = [`Hola Global, soy ${data.name.trim()}.`];
+        Object.entries(labels).forEach(([key, label]) => {
+          const value = String(data[key] || '').trim();
+          if (value) lines.push(`${label}: ${key === 'service' ? (names[value] || value) : value}`);
+        });
+        lines.push(`Mi WhatsApp: ${data.phone.trim()}`);
+        const url = `https://wa.me/${config.phones?.[service] || config.phones?.general}?text=${encodeURIComponent(lines.join('\n'))}`;
+        window.GPCTrack?.('generate_lead', { service: data.service || service, form_type: form.dataset.formType || (date ? 'event' : 'general'), placement: form.dataset.formPlacement || '', delivery: 'whatsapp', page_path: location.pathname });
+        status.textContent = 'Te abrimos WhatsApp con tu consulta escrita. Solo tenés que enviarla.';
+        const opened = window.open(url, '_blank', 'noopener');
+        if (!opened) location.href = url;
+        return;
+      }
       sending = true; button.disabled = true; status.textContent = 'Enviando tu consulta…';
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 12000);

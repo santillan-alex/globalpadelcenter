@@ -23,7 +23,6 @@
   const forms = [...document.querySelectorAll('[data-lead-form]')];
   forms.forEach(form => {
     const notice = form.querySelector('[data-form-notice]');
-    if (!window.GPC_CONFIG?.formsEnabled && notice) notice.textContent = 'Modo prueba: no se envían ni guardan tus datos.';
     form.addEventListener('invalid', event => { event.target.setAttribute('aria-invalid', 'true'); }, true);
     const syncFields = event => {
       if (event.target.validity?.valid) event.target.removeAttribute('aria-invalid');

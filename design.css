@@ -747,3 +747,21 @@ html:has(body.dx) { color-scheme: dark; }
   .dx .commercial-page :is(.service-block, .service-overview, .service-faq, .service-contact) h2,
   .dx.variant-b .variant-plans h2 { font-size: clamp(1.95rem, 8.4vw, 2.5rem); }
 }
+
+/* ---------- v2c: menos ruido ----------
+   Fuera las cintas de texto, las líneas decorativas de fondo, los marcos lima corridos
+   de las fotos y los puntitos de los kickers. Quedan las fotos, los títulos y los botones. */
+.dx-ticker,
+.dx .gpc-marquee { display: none !important; }
+.dx .service-block::before { display: none; }
+.dx .cta-band,
+.dx.variant-b .cta-band { background: var(--dx-lime); }
+.dx .service-contact,
+.dx :is(#menu, #parrilla, #ejecutivo, #despues).service-block { background-image: none; }
+.dx .service-contact { background-color: var(--dx-glass); }
+.dx .split-block img,
+.dx #ejecutivo .split-block img { box-shadow: none; width: 100%; border-radius: 14px; }
+.dx .gpc-kicker::before,
+.dx .scene-hero .gpc-kicker::before { display: none; }
+.dx .gpc-kicker { gap: 0; padding-left: 0; }
+.dx .service-block + .service-block { padding-top: clamp(2.5rem, 6vw, 5rem); }
