@@ -174,6 +174,7 @@ const renderStory = (index) => {
 
   storiesThumbs?.querySelectorAll("button").forEach((button, thumbIndex) => {
     button.classList.toggle("is-active", thumbIndex === activeStoryIndex);
+    button.setAttribute("aria-current", thumbIndex === activeStoryIndex ? "true" : "false");
   });
 };
 

@@ -20,9 +20,14 @@
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
   });
+  document.addEventListener('focusin', event => {
+    const viewer = document.querySelector('[data-stories-viewer].is-open');
+    if (viewer && !viewer.contains(event.target)) {
+      viewer.querySelector('[data-stories-close]')?.focus();
+    }
+  });
   const forms = [...document.querySelectorAll('[data-lead-form]')];
   forms.forEach(form => {
-    const notice = form.querySelector('[data-form-notice]');
     form.addEventListener('invalid', event => { event.target.setAttribute('aria-invalid', 'true'); }, true);
     const syncFields = event => {
       if (event.target.validity?.valid) event.target.removeAttribute('aria-invalid');

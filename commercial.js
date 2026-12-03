@@ -36,6 +36,7 @@
   });
   // Other commercial CTAs (FUDO, anchors to forms, links to service pages).
   document.querySelectorAll('[data-track]').forEach(link => {
+    if (link.dataset.waService && link.dataset.track === 'click_whatsapp') return;
     link.addEventListener('click', () => window.GPCTrack?.(link.dataset.track, { service: link.dataset.service || pageService, placement: link.dataset.section || '', page_path: location.pathname }));
   });
   // Mobile sticky CTA: hide it while a form or the footer is on screen so it never covers fields.
@@ -52,7 +53,15 @@
     const status = form.querySelector('.newsletter-status');
     const button = form.querySelector('[type=submit]');
     const ready = config.newsletterEnabled === true && typeof config.newsletterEndpoint === 'string' && config.newsletterEndpoint.startsWith('/') && !config.newsletterEndpoint.startsWith('//');
-    if (!ready) { form.hidden = true; return; }
+    if (!ready) {
+      form.hidden = true;
+      const fallback = document.createElement('div');
+      fallback.className = 'footer-updates';
+      fallback.innerHTML = '<h3>Novedades de Global</h3><p>Torneos, eventos y novedades del club.</p><a href="https://www.instagram.com/globalpadelcenter/" target="_blank" rel="noopener noreferrer">Ver novedades en Instagram ↗</a>';
+      form.after(fallback);
+      return;
+    }
+    button.disabled = false;
     let sending = false;
     form.addEventListener('submit', async event => {
       event.preventDefault();
@@ -76,7 +85,12 @@
     const button = form.querySelector('[type=submit]');
     const notice = form.querySelector('[data-form-notice]');
     const ready = config.formsEnabled === true;
-    if (notice) notice.textContent = '';
+    if (notice) notice.textContent = ready ? '' : 'Al continuar se abre WhatsApp con tu consulta escrita. Vos confirmás el envío.';
+    if (!ready) button.textContent = 'Continuar por WhatsApp';
+    const nameField = form.elements.name;
+    const phoneField = form.elements.phone;
+    nameField?.addEventListener('input', () => nameField.setCustomValidity(''));
+    phoneField?.addEventListener('input', () => phoneField.setCustomValidity(''));
     if (form.dataset.formPlacement === 'hero_b') button.disabled = false;
     const date = form.querySelector('[name=date]');
     if (date) {
@@ -95,6 +109,17 @@
       if (sending || !form.reportValidity()) return;
       const data = Object.fromEntries(new FormData(form));
       if (data.website) return;
+      if (!String(data.name || '').trim()) {
+        nameField.setCustomValidity('Ingresá tu nombre.');
+        nameField.reportValidity();
+        return;
+      }
+      const digits = String(data.phone || '').replace(/\D/g, '');
+      if (digits.length < 8 || digits.length > 15) {
+        phoneField.setCustomValidity('Revisá el WhatsApp: ingresá entre 8 y 15 números.');
+        phoneField.reportValidity();
+        return;
+      }
       if (!ready) {
         // Mientras no haya receptor de formularios, la consulta sale por WhatsApp ya escrita.
         const service = config.phones?.[data.service] ? data.service : (config.phones?.[pageService] ? pageService : 'general');
@@ -108,9 +133,8 @@
         lines.push(`Mi WhatsApp: ${data.phone.trim()}`);
         const url = `https://wa.me/${config.phones?.[service] || config.phones?.general}?text=${encodeURIComponent(lines.join('\n'))}`;
         window.GPCTrack?.('generate_lead', { service: data.service || service, form_type: form.dataset.formType || (date ? 'event' : 'general'), placement: form.dataset.formPlacement || '', delivery: 'whatsapp', page_path: location.pathname });
-        status.textContent = 'Te abrimos WhatsApp con tu consulta escrita. Solo tenés que enviarla.';
-        const opened = window.open(url, '_blank', 'noopener');
-        if (!opened) location.href = url;
+        status.textContent = 'Te llevamos a WhatsApp con tu consulta escrita. Confirmá el envío allí.';
+        location.assign(url);
         return;
       }
       sending = true; button.disabled = true; status.textContent = 'Enviando tu consulta…';

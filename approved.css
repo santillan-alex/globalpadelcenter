@@ -427,3 +427,20 @@ html .gpc-refined.variant-b .variant-hero-copy h1 { font-size: clamp(2.6rem,4.6v
 @media (prefers-reduced-motion:reduce) {
   .gpc-refined .dx-b-img, .gpc-refined .story-stat { transition:none; }
 }
+
+/* Final QA: inactive newsletter, robust focus and numeric alignment. */
+[hidden] { display:none !important; }
+.site-footer .footer-updates { min-width:0; }
+.site-footer .footer-updates h3 { font-size:.9rem; font-weight:400; line-height:24px; margin:0; }
+.site-footer .footer-updates p { color:var(--muted); font-size:.76rem; line-height:1.6; margin:0; max-width:30ch; }
+.site-footer .footer-updates a { font-size:.74rem; color:var(--green); line-height:16px; }
+@media (min-width:681px) {
+  .site-footer .footer-updates { display:grid; grid-template-rows:24px 44px 16px; row-gap:8px; align-items:start; }
+  .site-footer .footer-updates a { align-self:end; }
+}
+@media (max-width:680px) {
+  .site-footer .footer-updates { grid-column:1 / -1; }
+  .site-footer .footer-updates a { display:inline-flex; align-items:center; min-height:44px; }
+}
+.gpc-refined .story-stat [data-counter] { display:inline-block; min-width:3.2ch; }
+.gpc-refined .service-hero-image { object-position:center; }
