@@ -1,6 +1,6 @@
 /* One alternative hero: text bridges the image edge; the player's side stays clear. */
 @media (min-width:1101px) {
-  html .portada-c .variant-hero-copy h1 {
+  html .gpc-refined.portada-c .variant-hero-copy h1 {
     width:min(64vw,52rem);
     max-width:none;
     font-size:clamp(2.8rem,4.35vw,4.6rem);
@@ -9,7 +9,7 @@
     text-wrap:nowrap;
     text-shadow:0 2px 20px rgba(0,0,0,.35);
   }
-  html .portada-c .variant-hero-copy h1 span { display:block; white-space:nowrap; }
+  html .gpc-refined.portada-c .variant-hero-copy h1 span { display:block; white-space:nowrap; }
   .portada-c .variant-hero-photo {
     left:46%;
     background-position:center,center,40% center;
@@ -19,6 +19,31 @@
   }
 }
 @media (max-width:1100px) {
-  html .portada-c .variant-hero-copy h1 { width:auto; max-width:100%; font-size:clamp(1.9rem,4.4vw,3.4rem); line-height:1.15; }
-  html .portada-c .variant-hero-copy h1 span { white-space:normal; }
+  html .gpc-refined.portada-c .variant-hero-copy h1 { width:auto; max-width:100%; font-size:clamp(1.9rem,4.4vw,3.4rem); line-height:1.15; }
+  html .gpc-refined.portada-c .variant-hero-copy h1 span { white-space:normal; }
+}
+
+/* Mobile: measured against GPC Display's advance widths, including tracking. */
+@media (max-width:680px) {
+  html .gpc-refined.portada-c .variant-hero-copy h1 {
+    width:100%;
+    max-width:100%;
+    font-size:clamp(1.5rem,7.6vw,3.1rem);
+    line-height:1.16;
+    text-wrap:initial;
+  }
+  html .gpc-refined.portada-c .variant-hero-copy h1 span {
+    display:block;
+    white-space:normal;
+  }
+  .gpc-refined.portada-c .variant-hero-photo {
+    aspect-ratio:2 / 1;
+    background-position:center,center,center 45%;
+  }
+  .gpc-refined.portada-c .variant-hero-copy .hero-description {
+    max-width:36ch;
+    font-size:1rem;
+    line-height:1.6;
+  }
+  .gpc-refined.portada-c .scene-hero .variant-hero-grid { gap:1rem; }
 }
