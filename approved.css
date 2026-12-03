@@ -444,3 +444,68 @@ html .gpc-refined.variant-b .variant-hero-copy h1 { font-size: clamp(2.6rem,4.6v
 }
 .gpc-refined .story-stat [data-counter] { display:inline-block; min-width:3.2ch; }
 .gpc-refined .service-hero-image { object-position:center; }
+
+/* Responsive header must follow the restored desktop header rules. */
+@media (max-width:980px) {
+  .gpc-refined .gpc-nav {
+    position:relative;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    gap:.5rem;
+  }
+  .gpc-refined .gpc-logo { grid-column:1; grid-row:1; margin-left:.35rem; }
+  .gpc-refined .gpc-nav-cta { grid-column:2; grid-row:1; justify-self:end; min-height:44px; }
+  .gpc-refined .gpc-menu-button {
+    display:inline-flex;
+    grid-column:3;
+    grid-row:1;
+    justify-self:end;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    order:0;
+    width:44px;
+    height:44px;
+    cursor:pointer;
+  }
+  .gpc-refined .gpc-menu {
+    position:absolute;
+    top:calc(100% + .5rem);
+    left:0;
+    right:0;
+    display:none;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    max-height:min(70svh,30rem);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    padding:.55rem;
+    border:1px solid rgba(244,240,231,.16);
+    border-radius:1rem;
+    background:rgba(6,7,6,.97);
+  }
+  .gpc-refined .gpc-menu.is-open { display:flex; }
+  .gpc-refined .gpc-menu a { min-height:44px; display:flex; align-items:center; justify-content:center; }
+}
+@media (max-width:680px) {
+  .gpc-refined .gpc-header { top:max(.6rem,env(safe-area-inset-top)); }
+  .gpc-refined .gpc-nav { min-height:3.35rem; padding:.42rem .48rem .42rem .58rem; gap:.38rem; }
+  .gpc-refined .gpc-logo img { width:4.35rem; height:auto; }
+  .gpc-refined .gpc-logo { min-height:44px; }
+  .gpc-refined .gpc-nav-cta { padding:.58rem .72rem; font-size:.74rem; }
+  .gpc-refined :is(a,button) { touch-action:manipulation; }
+  .gpc-refined .service-contact-grid > *,
+  .gpc-refined .form-fields > label,
+  .gpc-refined .dx-tt-grid > * { min-width:0; }
+  .gpc-refined .stories-viewer {
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    align-items:start;
+    padding:4.5rem .85rem max(1.25rem,env(safe-area-inset-bottom));
+  }
+  .gpc-refined .stories-viewer-inner { min-height:0; align-content:start; }
+  .gpc-refined .stories-media { min-height:min(48svh,26rem); touch-action:pan-y; }
+  .gpc-refined .stories-close { min-height:44px; top:max(.75rem,env(safe-area-inset-top)); }
+  .gpc-refined .stories-thumbs { max-width:100%; min-width:0; overflow-x:auto; padding:4px; }
+  .gpc-refined .stories-thumbs button { flex:0 0 44px; min-height:44px; }
+}

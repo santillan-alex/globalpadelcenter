@@ -47,3 +47,18 @@
   }
   .gpc-refined.portada-c .scene-hero .variant-hero-grid { gap:1rem; }
 }
+
+/* Desktop and tablet: keep PLAN on the first line beyond the copy column. */
+@media (min-width:681px) {
+  html .gpc-refined.portada-c .variant-hero-copy h1 {
+    width:max-content;
+    max-width:none;
+    font-size:clamp(2rem,4.35vw,4.6rem);
+    line-height:1.14;
+    text-wrap:nowrap;
+  }
+  html .gpc-refined.portada-c .variant-hero-copy h1 span {
+    display:block;
+    white-space:nowrap;
+  }
+}

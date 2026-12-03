@@ -5,6 +5,8 @@
     menu?.classList.remove('is-open');
     toggle?.setAttribute('aria-expanded', 'false');
   };
+  const desktopMenu = window.matchMedia('(min-width:981px)');
+  desktopMenu.addEventListener?.('change', () => closeMenu());
   document.addEventListener('click', (event) => {
     if (!event.target.closest('[data-header]')) closeMenu();
   });

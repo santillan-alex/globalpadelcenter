@@ -129,6 +129,7 @@ const storiesPrev = document.querySelector("[data-stories-prev]");
 const storiesNext = document.querySelector("[data-stories-next]");
 let activeStoryIndex = 0;
 let storyTouchStart = 0;
+let storyTouchStartY = 0;
 let storyPointerStart = 0;
 let activeStoryTrigger = null;
 
@@ -214,10 +215,12 @@ if (storiesViewer && storiesThumbs) {
   storiesNext?.addEventListener("click", () => renderStory(activeStoryIndex + 1));
   storiesViewer.addEventListener("touchstart", (event) => {
     storyTouchStart = event.changedTouches[0]?.clientX ?? 0;
+    storyTouchStartY = event.changedTouches[0]?.clientY ?? 0;
   }, { passive: true });
   storiesViewer.addEventListener("touchend", (event) => {
     const delta = (event.changedTouches[0]?.clientX ?? 0) - storyTouchStart;
-    handleStorySwipe(delta);
+    const vertical = (event.changedTouches[0]?.clientY ?? 0) - storyTouchStartY;
+    if (Math.abs(delta) > Math.abs(vertical) * 1.25) handleStorySwipe(delta);
   }, { passive: true });
   storiesViewer.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "mouse") storyPointerStart = event.clientX;
