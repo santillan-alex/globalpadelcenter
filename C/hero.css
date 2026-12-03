@@ -62,3 +62,26 @@
     white-space:nowrap;
   }
 }
+
+/* Desktop: bring the image closer to the form and let a narrow photo veil cross PLAN. */
+@media (min-width:981px) {
+  .gpc-refined.portada-c .variant-hero-photo {
+    left:43%;
+    pointer-events:none;
+    background-position:center,center,40% center;
+    background-image:linear-gradient(90deg,#060706,rgba(6,7,6,.72) 8%,transparent 30%),
+      linear-gradient(0deg,#060706,transparent 18%,transparent 85%,rgba(6,7,6,.2)),
+      image-set(url("/assets/optimized/hero-global-hero-desktop.avif") type("image/avif"),url("/assets/optimized/hero-global-hero-desktop.webp") type("image/webp"),url("/assets/optimized/hero-global-hero-desktop.jpg") type("image/jpeg"));
+  }
+  .gpc-refined.portada-c .variant-hero-photo::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+    background:inherit;
+    -webkit-mask-image:linear-gradient(90deg,transparent var(--plan-veil-start,100%),#000 var(--plan-veil-end,100%));
+    mask-image:linear-gradient(90deg,transparent var(--plan-veil-start,100%),#000 var(--plan-veil-end,100%));
+  }
+  .gpc-refined.portada-c .variant-hero-panel { z-index:3; }
+}
