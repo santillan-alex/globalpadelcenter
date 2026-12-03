@@ -509,3 +509,32 @@ html .gpc-refined.variant-b .variant-hero-copy h1 { font-size: clamp(2.6rem,4.6v
   .gpc-refined .stories-thumbs { max-width:100%; min-width:0; overflow-x:auto; padding:4px; }
   .gpc-refined .stories-thumbs button { flex:0 0 44px; min-height:44px; }
 }
+
+/* Sponsors: equal frames, optical sizing and original transparent assets. */
+.gpc-refined .sponsor-logo { align-items:center; justify-items:center; }
+.gpc-refined .sponsor-logo img {
+  width:min(92%,var(--logo-width,11rem));
+  height:auto;
+  max-height:var(--logo-height,3.5rem);
+  object-fit:contain;
+  object-position:center;
+  filter:grayscale(1);
+  opacity:.86;
+  transition:opacity .2s ease;
+}
+/* Invert the official dark-wordmark vector while preserving its internal negative shape. */
+.gpc-refined .sponsor-logo-federada img { filter:grayscale(1) invert(1); }
+.gpc-refined .sponsor-track { animation-duration:48s; }
+.gpc-refined .sponsor-marquee:hover .sponsor-track,
+.gpc-refined .sponsor-marquee:focus-within .sponsor-track { animation-play-state:paused; }
+@media (hover:hover) {
+  .gpc-refined .sponsor-logo:hover img { opacity:1; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .gpc-refined .sponsor-marquee { overflow-x:auto; overscroll-behavior-inline:contain; padding-bottom:.5rem; }
+  .gpc-refined .sponsor-track { animation:none; transform:none; width:max-content; }
+  .gpc-refined .sponsor-group[aria-hidden="true"] { display:none; }
+  .gpc-refined .sponsor-logo img { transition:none; }
+}
+
+.gpc-refined .sponsor-marquee:focus-visible { outline:2px solid var(--green); outline-offset:-2px; }
