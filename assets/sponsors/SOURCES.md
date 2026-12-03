@@ -3,7 +3,7 @@
 Actualización: 3 de diciembre de 2026.
 
 - Federada Salud: SVG original del sitio oficial, sin redibujar: https://federada.com/wp-content/uploads/2026/10/Federada-Salud_Logo_Principal_RGB-copia-01-1.svg
-- Andeluna: PNG transparente original de 1536 × 311 px, sin ampliar: https://www.andeluna.com.ar/wp-content/uploads/2026/10/2-Logo%20Andeluna_blanco%20%284%29.png
-- Los demás logos conservan los originales del repositorio. Se revisaron sus dimensiones para su tamaño de exhibición a densidad 3x.
+- Andeluna: se restauró el logo anterior del repositorio, `bodega-andeluna.png` (143 × 78 px), a pedido del cliente. El archivo `bodega-andeluna-hd.png` no se utiliza: contiene una leyenda, no el logotipo esperado.
+- Los demás logos conservan los originales del repositorio.
 
-El tratamiento monocromático se aplica en CSS; los archivos oficiales conservan sus colores y geometría.
+El tratamiento monocromático se aplica en CSS; los archivos conservan sus colores y geometría.
