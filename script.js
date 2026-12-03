@@ -256,6 +256,9 @@ if ("IntersectionObserver" in window) {
 
 const counterTargets = document.querySelectorAll("[data-counter]");
 const countersByAnchor = new Map();
+const counterFrames = new WeakMap();
+const counterFormatter = new Intl.NumberFormat("es-AR");
+
 counterTargets.forEach((element) => {
   const anchor = element.closest(".story-stat") || element;
   if (!countersByAnchor.has(anchor)) countersByAnchor.set(anchor, []);
@@ -263,49 +266,55 @@ counterTargets.forEach((element) => {
 });
 
 const setCounterValue = (element, value) => {
-  element.textContent = new Intl.NumberFormat("es-AR").format(Math.round(value));
+  element.textContent = counterFormatter.format(Math.round(value));
 };
 
-const animateCounter = (element) => {
-  if (element.dataset.counted === "true") return;
+const animateCounter = (element, restart = false) => {
+  if (element.dataset.counted === "true" && !restart) return;
   element.dataset.counted = "true";
+  const previousFrame = counterFrames.get(element);
+  if (previousFrame !== undefined) cancelAnimationFrame(previousFrame);
+  counterFrames.delete(element);
 
   const target = Number(element.dataset.target || 0);
-
-  if (reducedMotion || target <= 0) {
-    setCounterValue(element, target);
+  if (!Number.isFinite(target) || reducedMotion || target <= 0) {
+    setCounterValue(element, Number.isFinite(target) ? target : 0);
     return;
   }
 
+  setCounterValue(element, 0);
   const duration = 1350;
   const start = performance.now();
-
   const tick = (now) => {
-    const progress = Math.min(1, (now - start) / duration);
+    const progress = Math.max(0, Math.min(1, (now - start) / duration));
     const eased = 1 - Math.pow(1 - progress, 3);
     setCounterValue(element, target * eased);
-
-    if (progress < 1) requestAnimationFrame(tick);
+    if (progress < 1) counterFrames.set(element, requestAnimationFrame(tick));
+    else counterFrames.delete(element);
   };
-
-  requestAnimationFrame(tick);
+  counterFrames.set(element, requestAnimationFrame(tick));
 };
+
+countersByAnchor.forEach((elements, anchor) => {
+  anchor.addEventListener("mouseenter", () => {
+    elements.forEach((element) => animateCounter(element, true));
+  });
+});
 
 if ("IntersectionObserver" in window) {
   const counterObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        countersByAnchor.get(entry.target)?.forEach(animateCounter);
+        countersByAnchor.get(entry.target)?.forEach((element) => animateCounter(element));
         counterObserver.unobserve(entry.target);
       });
     },
     { threshold: 0.15 }
   );
-
   countersByAnchor.forEach((_, anchor) => counterObserver.observe(anchor));
 } else {
-  counterTargets.forEach(animateCounter);
+  counterTargets.forEach((element) => animateCounter(element));
 }
 
 const revealTargets = document.querySelectorAll(

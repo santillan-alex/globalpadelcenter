@@ -295,3 +295,135 @@ html .gpc-refined.variant-b .variant-hero-copy h1 { font-size: clamp(2.6rem,4.6v
   .gpc-refined .mobile-cta { box-shadow: none; }
 }
 @media (prefers-reduced-motion:reduce) { .gpc-refined *, .gpc-refined *::before, .gpc-refined *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+
+/* Final refinement: real photography, quiet glass and responsive interactions. */
+.gpc-refined.variant-b .variant-plans .dx-bento article {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(110px,.52fr);
+  grid-template-rows: auto auto auto 1fr auto;
+  column-gap: 1.25rem;
+  padding: 1.4rem;
+  background: linear-gradient(135deg,rgba(244,240,231,.035),rgba(244,240,231,.01));
+  border-color: rgba(244,240,231,.16);
+  transition: border-color .25s ease, background-color .25s ease;
+}
+.gpc-refined.variant-b .variant-plans .dx-bento article > :not(img) { grid-column: 1; }
+.gpc-refined.variant-b .variant-plans .dx-bento .dx-b-img {
+  display: block;
+  grid-column: 2;
+  grid-row: 1 / 6;
+  width: 100%;
+  height: 100%;
+  min-height: 230px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 0;
+  align-self: stretch;
+  filter: saturate(.85);
+  transition: filter .35s ease;
+}
+.gpc-refined.variant-b .variant-plans .dx-bento h3 { margin: .65rem 0 .8rem; }
+.gpc-refined.variant-b .variant-plans .dx-bento p { font-size: .96rem; }
+.gpc-refined.variant-b .variant-plans .dx-bento .check-list { margin-block: .85rem; gap: .45rem; }
+.gpc-refined.variant-b .variant-plans .dx-bento .check-list li { font-size: .86rem; }
+.gpc-refined.variant-b .variant-plans .dx-bento .commercial-inline { margin: 0; padding-block: .65rem 0; align-self: end; line-height: 1.5; }
+.gpc-refined.variant-b .variant-plans .dx-bento article.is-featured { border-color: rgba(158,196,60,.32); background: linear-gradient(135deg,rgba(158,196,60,.045),rgba(244,240,231,.01)); }
+.gpc-refined .story-stat { transition: background-color .25s ease; }
+.gpc-refined .story-stat [data-counter] { font-variant-numeric: tabular-nums; }
+.gpc-refined .story-stats { position: relative; }
+.gpc-refined .story-stats::after {
+  content: ""; position: absolute; left: 0; bottom: -1px;
+  width: 3rem; height: 1px; background: var(--green); opacity: .6; pointer-events: none;
+}
+/* Contact photography belongs to the section; the form remains a readable surface. */
+.gpc-refined { --contact-photo: url("/assets/optimized/story-eventos-view.jpg"); }
+.gpc-refined[data-service="bar"] { --contact-photo: url("/assets/optimized/bar-gastronomia-desktop.avif"); }
+.gpc-refined[data-service="padel"] { --contact-photo: url("/assets/optimized/story-clases-view.jpg"); }
+.gpc-refined[data-service="viandas"] { --contact-photo: url("/assets/optimized/story-after-view.jpg"); }
+.gpc-refined .service-contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #060706;
+  padding-block: clamp(4rem,8vw,7rem);
+}
+.gpc-refined .service-contact::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: var(--contact-photo) center / cover no-repeat;
+}
+.gpc-refined .service-contact::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg,rgba(6,7,6,.87),rgba(6,7,6,.62) 52%,rgba(6,7,6,.48)),
+              linear-gradient(0deg,#060706,transparent 18%,transparent 80%,#060706);
+}
+.gpc-refined .service-contact-grid { align-items: start; }
+.gpc-refined .service-contact-grid > div:first-child {
+  padding: clamp(1rem,2.5vw,2rem) 0;
+}
+.gpc-refined .service-contact :is(p,.service-intro,.form-lead) { color: #d1d3c9; }
+.gpc-refined .service-contact h2 { color: var(--ink); }
+.gpc-refined .contact-inquiry .scene-shade {
+  background: linear-gradient(90deg,rgba(6,7,6,.88),rgba(6,7,6,.52)),
+              linear-gradient(0deg,#060706,transparent 18%,transparent 80%,#060706);
+}
+/* Dark glass fallback stays opaque enough on browsers without backdrop-filter. */
+.gpc-refined :is(.inquiry-panel,.service-contact .lead-form) {
+  position: relative;
+  border: 1px solid rgba(244,240,231,.24);
+  border-radius: 18px;
+  background: rgba(10,15,11,.96);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 18px 50px rgba(0,0,0,.16);
+}
+@supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))) {
+  .gpc-refined :is(.inquiry-panel,.service-contact .lead-form) {
+    background: linear-gradient(135deg,rgba(23,30,25,.76),rgba(8,13,10,.86));
+    -webkit-backdrop-filter: blur(16px) saturate(115%);
+    backdrop-filter: blur(16px) saturate(115%);
+  }
+}
+.gpc-refined .lead-form :is(input:not([type=checkbox]),select,textarea) {
+  background-color: rgba(7,12,8,.72);
+  border-color: rgba(244,240,231,.28);
+}
+.gpc-refined .lead-form :is(.field-label,.form-consent) { color: #d1d3c9; }
+.gpc-refined .lead-form select:required:invalid { color: #c0c6b9; }
+.gpc-refined .lead-form .form-preview { color: #bdc3b6; }
+.gpc-refined .lead-form :is(input,select,textarea):focus-visible {
+  outline: 2px solid var(--green); outline-offset: 3px;
+}
+/* The broad viandas band gets food photography with a calm glass interior. */
+.gpc-refined.variant-b #viandas.cta-band {
+  background: linear-gradient(90deg,rgba(6,7,6,.88),rgba(6,7,6,.55)),
+    url("/assets/optimized/story-after-view.jpg") center 58% / cover;
+}
+.gpc-refined.variant-b #viandas .cta-band-inner { padding-block: clamp(3rem,6vw,4.5rem); }
+.gpc-refined.variant-b #viandas .cta-band-inner > div:first-child { max-width: 42rem; }
+.gpc-refined.variant-b #viandas :is(p,h2) { color: var(--ink); }
+/* Existing large photos become the visual punctuation between quieter sections. */
+.gpc-refined .home-feature .split-block > img { aspect-ratio: 4 / 3.25; border-radius: 16px; }
+.gpc-refined .dx-tt-photo { border-radius: 16px; }
+@media (hover:hover) and (pointer:fine) {
+  .gpc-refined.variant-b .variant-plans .dx-bento article:hover { border-color: rgba(158,196,60,.48); background-color: rgba(244,240,231,.025); }
+  .gpc-refined.variant-b .variant-plans .dx-bento article:hover .dx-b-img { filter: saturate(1); }
+  .gpc-refined .commercial-inline { transition: color .2s ease; }
+  .gpc-refined .commercial-inline:hover { color: #c6e585; }
+  .gpc-refined .story-stat:hover { background-color: rgba(158,196,60,.035); }
+}
+@media (min-width:681px) and (max-width:1000px) {
+  .gpc-refined.variant-b .variant-plans .dx-bento article { grid-template-columns: minmax(0,1fr); }
+  .gpc-refined.variant-b .variant-plans .dx-bento .dx-b-img { grid-column:1; grid-row:1; height:160px; min-height:0; margin-bottom:1rem; }
+}
+@media (max-width:680px) {
+  .gpc-refined.variant-b .variant-plans .dx-bento article { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; padding:1.25rem; gap:0; }
+  .gpc-refined.variant-b .variant-plans .dx-bento .dx-b-img { grid-column:1; grid-row:1; height:170px; min-height:0; margin-bottom:1.2rem; object-position:center; }
+  .gpc-refined .service-contact::after { background: linear-gradient(0deg,rgba(6,7,6,.82),rgba(6,7,6,.7)),linear-gradient(0deg,#060706,transparent 25%,transparent 80%,#060706); }
+  .gpc-refined :is(.inquiry-panel,.service-contact .lead-form) { border-radius:14px; }
+  .gpc-refined .service-contact-grid { gap:1.75rem; }
+  .gpc-refined .service-contact-grid > div:first-child { padding:0; }
+}
+@media (prefers-reduced-transparency:reduce) {
+  .gpc-refined :is(.inquiry-panel,.service-contact .lead-form) { background:#0b100c; -webkit-backdrop-filter:none; backdrop-filter:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .gpc-refined .dx-b-img, .gpc-refined .story-stat { transition:none; }
+}
